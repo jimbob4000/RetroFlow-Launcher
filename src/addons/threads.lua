@@ -27,78 +27,94 @@ local function release_unique(task)
     end
 end
 
+-- Starts the next queued task, if any. Returns true if a load was started.
+local function start_next()
+    local new_order = {}
+    for _, v in ipairs(Queue) do
+        if v.Type == "Skip" then
+        else
+            new_order[#new_order + 1] = v
+        end
+    end
+    Queue = new_order
+    if #Queue == 0 then
+        return false
+    end
+    Task = table.remove(Queue, 1)
+    if Task.Type == "ImageLoad" then
+        if Task.Path then
+            local Task_Path_GSub = Task.Path:gsub("%%", "%%%%")
+            Graphics.loadImageAsync(Task_Path_GSub)
+            return true
+        else
+            release_unique(Task)
+            Task = nil
+        end
+    end
+    return false
+end
+
+-- Collects the finished task's result.
+local function collect()
+    local f_save = function()
+        Trash.Type = Task.Type
+        Trash.Link = Task.Link
+        if Task.Type == "ImageLoad" then
+            -- Leak fix: getAsyncResult returns the handle as a string; convert it so
+            -- valid_image_handle accepts it and unwanted results really get freed.
+            local result = tonumber(System.getAsyncResult())
+            -- Speed: only check the file is still there when the load did not give an image
+            -- (doesFileExist costs a few ms on the main thread for every cover).
+            if not valid_image_handle(result) and not System.doesFileExist(Task.Path) then
+                error("File not found?")
+            end
+            if Task.Generation == Threads.Generation then
+                local current = Task.Table[Task.Index]
+                if Task.Table ~= Trash and valid_image_handle(tonumber(current)) and valid_image_handle(result) then
+                    -- a duplicate load for an entry that already has an image: keep the one in use
+                    Graphics.freeImage(result)
+                else
+                    Task.Table[Task.Index] = result
+                end
+            elseif valid_image_handle(result) then
+                Graphics.freeImage(result)
+            end
+        elseif Task.Type == "Skip" then
+            
+        end
+        release_unique(Task)
+        Task = nil
+    end
+    local TempTask = Task
+    local success, err = pcall(f_save)
+    if success then
+        if Task == nil then
+            if TempTask.OnComplete then
+                TempTask.OnComplete()
+            end
+        end
+    else
+        Task.Retry = Task.Retry - 1
+        if Task.Retry > 0 then
+            table.insert(Queue, Task)
+        else
+            release_unique(Task)
+        end
+        Task = nil
+    end
+end
+
 function Threads.update()
     if (#Queue == 0 and not Task) or System.getAsyncState() == 0 then
         return
     end
-    if not Task then
-        local new_order = {}
-        for _, v in ipairs(Queue) do
-            if v.Type == "Skip" then
-            else
-                new_order[#new_order + 1] = v
-            end
-        end
-        Queue = new_order
-        if #Queue == 0 then
-            return
-        end
-        Task = table.remove(Queue, 1)
-        if Task.Type == "ImageLoad" then
-            if Task.Path then
-                local Task_Path_GSub = Task.Path:gsub("%%", "%%%%")
-                Graphics.loadImageAsync(Task_Path_GSub)
-            else
-                release_unique(Task)
-                Task = nil
-            end
-        end
-    else
-        local f_save = function()
-            Trash.Type = Task.Type
-            Trash.Link = Task.Link
-            if Task.Type == "ImageLoad" then
-                if System.doesFileExist(Task.Path) then
-                    -- Leak fix: getAsyncResult returns the handle as a string; convert it so
-                    -- valid_image_handle accepts it and unwanted results really get freed.
-                    local result = tonumber(System.getAsyncResult())
-                    if Task.Generation == Threads.Generation then
-                        local current = Task.Table[Task.Index]
-                        if Task.Table ~= Trash and valid_image_handle(tonumber(current)) and valid_image_handle(result) then
-                            -- a duplicate load for an entry that already has an image: keep the one in use
-                            Graphics.freeImage(result)
-                        else
-                            Task.Table[Task.Index] = result
-                        end
-                    elseif valid_image_handle(result) then
-                        Graphics.freeImage(result)
-                    end
-                else
-                    error("File not found?")
-                end
-            elseif Task.Type == "Skip" then
-                
-            end
-            release_unique(Task)
-            Task = nil
-        end
-        local TempTask = Task
-        local success, err = pcall(f_save)
-        if success then
-            if Task == nil then
-                if TempTask.OnComplete then
-                    TempTask.OnComplete()
-                end
-            end
-        else
-            Task.Retry = Task.Retry - 1
-            if Task.Retry > 0 then
-                table.insert(Queue, Task)
-            else
-                release_unique(Task)
-            end
-            Task = nil
-        end
+    if Task then
+        collect()
+    end
+    -- Speed: start the next load straight away instead of on the next frame,
+    -- so the loader thread is not left idle for a frame between covers.
+    if not Task and #Queue > 0 then
+        start_next()
     end
     if Trash.Garbadge then
         if Trash.Type == "ImageLoad" then

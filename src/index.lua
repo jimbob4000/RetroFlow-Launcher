@@ -13668,26 +13668,48 @@ function refresh_current_category_cover_widths()
     end
 end
 
+-- Width of a cover that is already loaded, from the image itself (no memory card read).
+-- Returns nil if the cover is not loaded yet.
+function cover_width_from_loaded_image(file)
+    local img = file.ricon
+    if img then
+        local height = Graphics.getImageHeight(img)
+        if height and height > 0 then
+            return math.floor(Graphics.getImageWidth(img) * (fv_cover_height / height) + 0.5)
+        end
+    end
+    return nil
+end
+
+-- Width of a cover read from its PNG header (one memory card read).
+-- getPNGDimensions returns nil for a missing or non-PNG file, so no doesFileExist check is needed.
+function cover_width_from_file(file)
+    local cover_path = file.icon_path
+    if cover_path then
+        local width, height = Extended.getPNGDimensions(cover_path)
+        if width and height and height > 0 then
+            local cover_scale = fv_cover_height / height
+            return math.floor(width * cover_scale + 0.5)
+        end
+    end
+    -- Use predicted width based on app type instead of square default
+    return get_predicted_cover_width(file.app_type or 0, file.icon_path)
+end
+
 -- Pre-compute cover widths using PNG dimensions (smart lazy loading)
-function precompute_cover_widths_range(def, start_idx, end_idx)
+-- loaded_only: only use covers that are already loaded (no memory card reads). Used every
+-- frame while scrolling, where card reads waited behind the cover loader and dropped frames.
+function precompute_cover_widths_range(def, start_idx, end_idx, loaded_only)
     for i = math.max(1, start_idx), math.min(#def, end_idx) do
         local file = def[i]
         
         -- Skip if already computed
         if not file.precomputed_width then
-            local cover_path = file.icon_path
-            if cover_path and System.doesFileExist(cover_path) then
-                local width, height = Extended.getPNGDimensions(cover_path)
-                if width and height then
-                    local cover_scale = fv_cover_height / height
-                    file.precomputed_width = math.floor(width * cover_scale + 0.5)
-                else
-                    -- Use predicted width based on app type instead of square default
-                    file.precomputed_width = get_predicted_cover_width(file.app_type or 0, file.icon_path)
-                end
-            else
-                -- Use predicted width based on app type instead of square default
-                file.precomputed_width = get_predicted_cover_width(file.app_type or 0, file.icon_path)
+            local width = cover_width_from_loaded_image(file)
+            if width then
+                file.precomputed_width = width
+            elseif not loaded_only then
+                file.precomputed_width = cover_width_from_file(file)
             end
         end
     end
@@ -13744,20 +13766,7 @@ function background_precompute_covers(def, current_pos)
         
         -- Only compute if not already done
         if not file.precomputed_width then
-            local cover_path = file.icon_path
-            if cover_path and System.doesFileExist(cover_path) then
-                local width, height = Extended.getPNGDimensions(cover_path)
-                if width and height then
-                    local cover_scale = fv_cover_height / height
-                    file.precomputed_width = math.floor(width * cover_scale + 0.5)
-                else
-                    -- Use predicted width based on app type instead of square default
-                    file.precomputed_width = get_predicted_cover_width(file.app_type or 0, file.icon_path)
-                end
-            else
-                -- Use predicted width based on app type instead of square default
-                file.precomputed_width = get_predicted_cover_width(file.app_type or 0, file.icon_path)
-            end
+            file.precomputed_width = cover_width_from_loaded_image(file) or cover_width_from_file(file)
             processed = processed + 1
         end
         
@@ -14811,7 +14820,7 @@ function drawCategory (def)
                 start_idx = start_idx + (frame_offset * covers_per_frame) % 20
                 end_idx = math.min(#def, start_idx + covers_per_frame - 1)
                 
-                precompute_cover_widths_range(def, start_idx, end_idx)
+                precompute_cover_widths_range(def, start_idx, end_idx, true)
             end
 
             -- Initialize smooth scrolling with safe defaults
@@ -14897,6 +14906,11 @@ function drawCategory (def)
                         Table = file,
                         Index = "ricon"
                     })
+                end
+
+                -- As soon as the cover has loaded, take its real width from the image
+                if file.ricon and not file.precomputed_width then
+                    file.precomputed_width = cover_width_from_loaded_image(file)
                 end
 
                 -- Get the appropriate icon
