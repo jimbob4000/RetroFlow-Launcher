@@ -27,7 +27,7 @@ System.setCpuSpeed(cpu_speed)
 Sound.init()
 
 local working_dir = "ux0:/app"
-local appversion = "8.5.0"
+local appversion = "8.5.1"
 function System.currentDirectory(dir)
     if dir == nil then
         return working_dir
@@ -1332,6 +1332,19 @@ Network.init()
 
 -- Sound system already initialized early in file
 local click = Sound.open("app0:/DATA/click2.ogg")
+-- Click pops fix: with an eboot that has Sound.openEffect, the click is decoded once and
+-- played through one always-open sound port, instead of starting a decoder and a port per click.
+-- With an older eboot this does nothing and Sound.play works as before.
+if Sound.openEffect then
+    local ok, click_fx = pcall(Sound.openEffect, "app0:/DATA/click2.ogg")
+    if ok then
+        local play_original = Sound.play
+        Sound.play = function(snd, loop)
+            if snd == click then return Sound.playEffect(click_fx) end
+            return play_original(snd, loop)
+        end
+    end
+end
 local sndMusic = click--temp
 local imgCoverTmp = Graphics.loadImage("app0:/DATA/noimg.png")
 local backTmp = Graphics.loadImage("app0:/DATA/noimg.png")
