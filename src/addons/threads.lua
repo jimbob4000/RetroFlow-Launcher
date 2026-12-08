@@ -19,6 +19,14 @@ local function valid_image_handle(image)
     return type(image) == "number" and image ~= 0 and image ~= 1
 end
 
+-- Leak fix: a finished or dropped task must not clear the entry of a newer task
+-- queued for the same key (the old task was removed, then the key re-added).
+local function release_unique(task)
+    if task and uniques[task.UniqueKey] == task then
+        uniques[task.UniqueKey] = nil
+    end
+end
+
 function Threads.update()
     if (#Queue == 0 and not Task) or System.getAsyncState() == 0 then
         return
@@ -41,7 +49,7 @@ function Threads.update()
                 local Task_Path_GSub = Task.Path:gsub("%%", "%%%%")
                 Graphics.loadImageAsync(Task_Path_GSub)
             else
-                uniques[Task.UniqueKey] = nil
+                release_unique(Task)
                 Task = nil
             end
         end
@@ -51,9 +59,17 @@ function Threads.update()
             Trash.Link = Task.Link
             if Task.Type == "ImageLoad" then
                 if System.doesFileExist(Task.Path) then
-                    local result = System.getAsyncResult()
+                    -- Leak fix: getAsyncResult returns the handle as a string; convert it so
+                    -- valid_image_handle accepts it and unwanted results really get freed.
+                    local result = tonumber(System.getAsyncResult())
                     if Task.Generation == Threads.Generation then
-                        Task.Table[Task.Index] = result
+                        local current = Task.Table[Task.Index]
+                        if Task.Table ~= Trash and valid_image_handle(tonumber(current)) and valid_image_handle(result) then
+                            -- a duplicate load for an entry that already has an image: keep the one in use
+                            Graphics.freeImage(result)
+                        else
+                            Task.Table[Task.Index] = result
+                        end
                     elseif valid_image_handle(result) then
                         Graphics.freeImage(result)
                     end
@@ -63,7 +79,7 @@ function Threads.update()
             elseif Task.Type == "Skip" then
                 
             end
-            uniques[Task.UniqueKey] = nil
+            release_unique(Task)
             Task = nil
         end
         local TempTask = Task
@@ -79,7 +95,7 @@ function Threads.update()
             if Task.Retry > 0 then
                 table.insert(Queue, Task)
             else
-                uniques[Task.UniqueKey] = nil
+                release_unique(Task)
             end
             Task = nil
         end
