@@ -159,6 +159,49 @@ function importLuaFile(filename, tableToAssign)
     return importLuaFileError  -- Return error flag
 end
 
+-- Save to "<file>.tmp" first and only replace the old file once the new copy is complete
+local pending_table_saves = {}
+
+function open_table_file_for_save(path)
+    local tmp = path .. ".tmp"
+    if System.doesFileExist(tmp) then System.deleteFile(tmp) end
+    local file = assert(io.open(tmp, "w"))
+    pending_table_saves[file] = path
+    return file
+end
+
+function finish_table_file_save(file)
+    local path = pending_table_saves[file]
+    pending_table_saves[file] = nil
+    file:close()
+    if path == nil then
+        return
+    end
+    if System.doesFileExist(path) then System.deleteFile(path) end
+    System.rename(path .. ".tmp", path)
+end
+
+-- After a crash mid-save, restore a complete .tmp if its file is missing, otherwise remove it
+function recover_table_file_saves(folder)
+    local entries = System.listDirectory(folder) or {}
+    for _, entry in ipairs(entries) do
+        if not entry.directory and string.sub(entry.name, -8) == ".lua.tmp" then
+            local tmp = folder .. entry.name
+            local path = folder .. string.sub(entry.name, 1, -5)
+            if not System.doesFileExist(path) and loadfile(tmp) ~= nil then
+                System.rename(tmp, path)
+            else
+                System.deleteFile(tmp)
+            end
+        end
+    end
+end
+
+recover_table_file_saves(cur_dir)
+recover_table_file_saves(cur_dir .. "CACHE/")
+recover_table_file_saves(cur_dir .. "COLLECTIONS/")
+recover_table_file_saves(cur_dir .. "TITLES/")
+
 -- Save a copy of the default locations to an lua file so it can be customised later
 if not System.doesFileExist("ux0:/data/RetroFlow/rom_directories.lua") then
     print_table_rom_dirs(romDir_Default)
@@ -5339,6 +5382,60 @@ function xCatLookup(CatNum)  -- Credit to BlackSheepBoy69 - CatNum = Showcat
     end
 end
 
+-- Table name for each category, in xCatLookup order (SystemsToScan is ordered by app type)
+CATEGORY_TABLE_NAMES = {
+    [1] = "games_table",
+    [2] = "homebrews_table",
+    [3] = "psp_table",
+    [4] = "psx_table",
+    [5] = "psm_table",
+    [6] = "n64_table",
+    [7] = "snes_table",
+    [8] = "nes_table",
+    [9] = "n3ds_table",
+    [10] = "nds_table",
+    [11] = "gba_table",
+    [12] = "gbc_table",
+    [13] = "gb_table",
+    [14] = "dreamcast_table",
+    [15] = "sega_cd_table",
+    [16] = "s32x_table",
+    [17] = "md_table",
+    [18] = "sms_table",
+    [19] = "gg_table",
+    [20] = "tg16_table",
+    [21] = "tgcd_table",
+    [22] = "pce_table",
+    [23] = "pcecd_table",
+    [24] = "amiga_table",
+    [25] = "scummvm_table",
+    [26] = "easyrpg_table",
+    [27] = "dos_table",
+    [28] = "c64_table",
+    [29] = "wswan_col_table",
+    [30] = "wswan_table",
+    [31] = "pico8_table",
+    [32] = "msx2_table",
+    [33] = "msx1_table",
+    [34] = "zxs_table",
+    [35] = "atari_st_table",
+    [36] = "atari_7800_table",
+    [37] = "atari_5200_table",
+    [38] = "atari_2600_table",
+    [39] = "atari_lynx_table",
+    [40] = "colecovision_table",
+    [41] = "vectrex_table",
+    [42] = "fba_table",
+    [43] = "mame_2003_plus_table",
+    [44] = "mame_2000_table",
+    [45] = "neogeo_table",
+    [46] = "ngpc_table",
+    [47] = "sysapps_table",
+    [48] = "fav_count",
+    [49] = "recently_played_table",
+    [50] = "search_results_table",
+}
+
 function xCatTableNameLookup(CatNum)
     if CatNum == 0 then
         return "files_table_no_sysapps"
@@ -5347,8 +5444,8 @@ function xCatTableNameLookup(CatNum)
         if collection_files[Collection_CatNum] then
             return collection_files[Collection_CatNum].table_name
         end
-    elseif SystemsToScan[CatNum] and SystemsToScan[CatNum].table then
-        return SystemsToScan[CatNum].table
+    elseif CATEGORY_TABLE_NAMES[CatNum] then
+        return CATEGORY_TABLE_NAMES[CatNum]
     end
 
     return nil
@@ -5442,8 +5539,8 @@ function xCatNumFromTableName(def_table_name)
         return 0
     end
 
-    for cat_num, system in pairs(SystemsToScan) do
-        if cat_num ~= START_CATEGORY_LAST_PLAYED and system.table == def_table_name then
+    for cat_num = 1, #CATEGORY_TABLE_NAMES do
+        if CATEGORY_TABLE_NAMES[cat_num] == def_table_name then
             return cat_num
         end
     end
@@ -5458,6 +5555,21 @@ function xCatNumFromTableName(def_table_name)
     end
 
     return nil
+end
+
+-- Older recently played entries saved last_played_table in SystemsToScan order
+function xCatNumFromLegacyTableName(def_table_name)
+    if def_table_name == "files_table_no_sysapps" or def_table_name == "files_table" then
+        return 0
+    end
+
+    for cat_num, system in pairs(SystemsToScan) do
+        if system.table == def_table_name then
+            return cat_num
+        end
+    end
+
+    return xCatNumFromTableName(def_table_name)
 end
 
 -- LAST PLAYED GAME - Temporary categories such as search/random should restore to the game's real system table.
@@ -5493,11 +5605,14 @@ function resolve_last_played_showcat(recent_game)
         return nil
     end
 
-    local launch_table_name = recent_game.last_played_table
     local launch_showcat = nil
 
-    if launch_table_name ~= nil and launch_table_name ~= "search_results_table" then
-        launch_showcat = xCatNumFromTableName(launch_table_name)
+    if recent_game.last_played_category_table ~= nil then
+        if recent_game.last_played_category_table ~= "search_results_table" then
+            launch_showcat = xCatNumFromTableName(recent_game.last_played_category_table)
+        end
+    elseif recent_game.last_played_table ~= nil and recent_game.last_played_table ~= "search_results_table" then
+        launch_showcat = xCatNumFromLegacyTableName(recent_game.last_played_table)
     end
 
     if last_played_showcat_is_visible(launch_showcat, recent_game) then
@@ -11556,8 +11671,7 @@ function import_cached_DB_homebrews_in_collections(def_user_db_file, def_table_n
             local importLuaFileError = importLuaFile(collections_dir .. collection_file_num.filename, temp_db_import)
 
             if importLuaFileError then
-                -- File is corrupt, delete it
-                System.deleteFile(collections_dir .. collection_file_num.filename)
+                -- Skip it, don't delete the user's collection
             else
                 for l, file in ipairs(temp_db_import) do
                     if file.app_type == 0 then
@@ -12444,21 +12558,25 @@ end
 
 
 function update_favorites_table_files(def_table_name)
-    if files_table[p].favourite == true then
-        files_table[p].favourite=false
-        for k, v in pairs((def_table_name)) do
-              if v.filename==filename then
-                  v.favourite=false
-              end
-        end
-    else
-        files_table[p].favourite=true
-        for k, v in pairs((def_table_name)) do
-              if v.filename==filename then
-                  v.favourite=true
-              end
+    -- Use the on-screen list: All and System Apps don't show files_table
+    local shown_table = xCatLookup(showCat)
+    local shown_game = shown_table and shown_table[p]
+    local new_state = not (shown_game ~= nil and shown_game.favourite == true)
+
+    if shown_game ~= nil then
+        shown_game.favourite = new_state
+    end
+    for k, v in pairs((def_table_name)) do
+        if type(v) == "table" and v.filename == filename then
+            v.favourite = new_state
         end
     end
+    for k, v in pairs(files_table) do
+        if type(v) == "table" and v.filename == filename then
+            v.favourite = new_state
+        end
+    end
+    update_recently_played_table_favorite(new_state)
 end
 
 
@@ -12783,7 +12901,8 @@ function AddtoRecentlyPlayed()
         if v.filename==filename then
             already_played = true
             v.date_played=timestamp
-            v.last_played_table=last_played_table
+            v.last_played_category_table=last_played_table
+            v.last_played_table=nil
         end
     end
 
@@ -12792,7 +12911,8 @@ function AddtoRecentlyPlayed()
         for k, v in pairs(xAppNumTableLookup(apptype)) do 
             if v.filename==filename and already_played == false then
                 v.date_played=timestamp
-                v.last_played_table=last_played_table
+                v.last_played_category_table=last_played_table
+                v.last_played_table=nil
                 table.insert(recently_played_new, v)
             else
             end
@@ -21645,7 +21765,8 @@ while true do
 
                 if menuY == 0 then -- #0 Random game
 
-                    function Shuffle(files_table)
+                    -- Local so it can't replace the music Shuffle()
+                    local function pick_random_game(files_table)
                         -- math.randomseed(os.time())
                         math.randomseed(os.clock() * 1000000)
                         local search_results_table = {}
@@ -21669,7 +21790,7 @@ while true do
                     end
 
                     -- Run the shuffle to get one random game
-                    search_results_table = Shuffle(files_table)
+                    search_results_table = pick_random_game(files_table)
 
                     -- Check if a game was added
                     if search_results_table[1] then

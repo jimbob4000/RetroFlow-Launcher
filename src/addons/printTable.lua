@@ -87,193 +87,193 @@ function print_tables()
     -- printTable(folders_table, db_folders)
     -- db_folders:close()
 
-    local db_games = assert(io.open(db_Cached_File_games, "w"))
+    local db_games = open_table_file_for_save(db_Cached_File_games)
     printTable(games_table, db_games)
-    db_games:close()
+    finish_table_file_save(db_games)
 
-    local db_homebrews = assert(io.open(db_Cached_File_homebrews, "w"))
+    local db_homebrews = open_table_file_for_save(db_Cached_File_homebrews)
     printTable(homebrews_table, db_homebrews)
-    db_homebrews:close()
+    finish_table_file_save(db_homebrews)
 
-    local db_psp = assert(io.open(db_Cached_File_psp, "w"))
+    local db_psp = open_table_file_for_save(db_Cached_File_psp)
     printTable(psp_table, db_psp)
-    db_psp:close()
+    finish_table_file_save(db_psp)
 
-    local db_psx = assert(io.open(db_Cached_File_psx, "w"))
+    local db_psx = open_table_file_for_save(db_Cached_File_psx)
     printTable(psx_table, db_psx)
-    db_psx:close()
+    finish_table_file_save(db_psx)
 
-    local db_n64 = assert(io.open(db_Cached_File_n64, "w"))
+    local db_n64 = open_table_file_for_save(db_Cached_File_n64)
     printTable(n64_table, db_n64)
-    db_n64:close()
+    finish_table_file_save(db_n64)
 
-    local db_snes = assert(io.open(db_Cached_File_snes, "w"))
+    local db_snes = open_table_file_for_save(db_Cached_File_snes)
     printTable(snes_table, db_snes)
-    db_snes:close()
+    finish_table_file_save(db_snes)
 
-    local db_nes = assert(io.open(db_Cached_File_nes, "w"))
+    local db_nes = open_table_file_for_save(db_Cached_File_nes)
     printTable(nes_table, db_nes)
-    db_nes:close()
+    finish_table_file_save(db_nes)
 
-    local db_n3ds = assert(io.open(db_Cached_File_n3ds, "w"))
+    local db_n3ds = open_table_file_for_save(db_Cached_File_n3ds)
     printTable(n3ds_table, db_n3ds)
-    db_n3ds:close()
+    finish_table_file_save(db_n3ds)
 
-    local db_nds = assert(io.open(db_Cached_File_nds, "w"))
+    local db_nds = open_table_file_for_save(db_Cached_File_nds)
     printTable(nds_table, db_nds)
-    db_nds:close()
+    finish_table_file_save(db_nds)
     
-    local db_gba = assert(io.open(db_Cached_File_gba, "w"))
+    local db_gba = open_table_file_for_save(db_Cached_File_gba)
     printTable(gba_table, db_gba)
-    db_gba:close()
+    finish_table_file_save(db_gba)
 
-    local db_gbc = assert(io.open(db_Cached_File_gbc, "w"))
+    local db_gbc = open_table_file_for_save(db_Cached_File_gbc)
     printTable(gbc_table, db_gbc)
-    db_gbc:close()
+    finish_table_file_save(db_gbc)
 
-    local db_gb = assert(io.open(db_Cached_File_gb, "w"))
+    local db_gb = open_table_file_for_save(db_Cached_File_gb)
     printTable(gb_table, db_gb)
-    db_gb:close()
+    finish_table_file_save(db_gb)
 
-    local db_dreamcast = assert(io.open(db_Cached_File_dreamcast, "w"))
+    local db_dreamcast = open_table_file_for_save(db_Cached_File_dreamcast)
     printTable(dreamcast_table, db_dreamcast)
-    db_dreamcast:close()
+    finish_table_file_save(db_dreamcast)
 
-    local db_sega_cd = assert(io.open(db_Cached_File_sega_cd, "w"))
+    local db_sega_cd = open_table_file_for_save(db_Cached_File_sega_cd)
     printTable(sega_cd_table, db_sega_cd)
-    db_sega_cd:close()
+    finish_table_file_save(db_sega_cd)
 
-    local db_sega_32x = assert(io.open(db_Cached_File_32x, "w"))
+    local db_sega_32x = open_table_file_for_save(db_Cached_File_32x)
     printTable(s32x_table, db_sega_32x)
-    db_sega_32x:close()
+    finish_table_file_save(db_sega_32x)
 
-    local db_md = assert(io.open(db_Cached_File_md, "w"))
+    local db_md = open_table_file_for_save(db_Cached_File_md)
     printTable(md_table, db_md)
-    db_md:close()
+    finish_table_file_save(db_md)
 
-    local db_sms = assert(io.open(db_Cached_File_sms, "w"))
+    local db_sms = open_table_file_for_save(db_Cached_File_sms)
     printTable(sms_table, db_sms)
-    db_sms:close()
+    finish_table_file_save(db_sms)
 
-    local db_gg = assert(io.open(db_Cached_File_gg, "w"))
+    local db_gg = open_table_file_for_save(db_Cached_File_gg)
     printTable(gg_table, db_gg)
-    db_gg:close()
+    finish_table_file_save(db_gg)
 
-    local db_tg16 = assert(io.open(db_Cached_File_tg16, "w"))
+    local db_tg16 = open_table_file_for_save(db_Cached_File_tg16)
     printTable(tg16_table, db_tg16)
-    db_tg16:close()
+    finish_table_file_save(db_tg16)
 
-    local db_tgcd = assert(io.open(db_Cached_File_tgcd, "w"))
+    local db_tgcd = open_table_file_for_save(db_Cached_File_tgcd)
     printTable(tgcd_table, db_tgcd)
-    db_tgcd:close()
+    finish_table_file_save(db_tgcd)
 
-    local db_pce = assert(io.open(db_Cached_File_pce, "w"))
+    local db_pce = open_table_file_for_save(db_Cached_File_pce)
     printTable(pce_table, db_pce)
-    db_pce:close()
+    finish_table_file_save(db_pce)
 
-    local db_pcecd = assert(io.open(db_Cached_File_pcecd, "w"))
+    local db_pcecd = open_table_file_for_save(db_Cached_File_pcecd)
     printTable(pcecd_table, db_pcecd)
-    db_pcecd:close()
+    finish_table_file_save(db_pcecd)
 
-    local db_amiga = assert(io.open(db_Cached_File_amiga, "w"))
+    local db_amiga = open_table_file_for_save(db_Cached_File_amiga)
     printTable(amiga_table, db_amiga)
-    db_amiga:close()
+    finish_table_file_save(db_amiga)
 
-    local db_c64 = assert(io.open(db_Cached_File_c64, "w"))
+    local db_c64 = open_table_file_for_save(db_Cached_File_c64)
     printTable(c64_table, db_c64)
-    db_c64:close()
+    finish_table_file_save(db_c64)
 
-    local db_wswan_col = assert(io.open(db_Cached_File_wswan_col, "w"))
+    local db_wswan_col = open_table_file_for_save(db_Cached_File_wswan_col)
     printTable(wswan_col_table, db_wswan_col)
-    db_wswan_col:close()
+    finish_table_file_save(db_wswan_col)
 
-    local db_wswan = assert(io.open(db_Cached_File_wswan, "w"))
+    local db_wswan = open_table_file_for_save(db_Cached_File_wswan)
     printTable(wswan_table, db_wswan)
-    db_wswan:close()
+    finish_table_file_save(db_wswan)
 
-    local db_msx2 = assert(io.open(db_Cached_File_msx2, "w"))
+    local db_msx2 = open_table_file_for_save(db_Cached_File_msx2)
     printTable(msx2_table, db_msx2)
-    db_msx2:close()
+    finish_table_file_save(db_msx2)
 
-    local db_msx1 = assert(io.open(db_Cached_File_msx1, "w"))
+    local db_msx1 = open_table_file_for_save(db_Cached_File_msx1)
     printTable(msx1_table, db_msx1)
-    db_msx1:close()
+    finish_table_file_save(db_msx1)
 
-    local db_zxs = assert(io.open(db_Cached_File_zxs, "w"))
+    local db_zxs = open_table_file_for_save(db_Cached_File_zxs)
     printTable(zxs_table, db_zxs)
-    db_zxs:close()
+    finish_table_file_save(db_zxs)
 
-    local db_atari_7800 = assert(io.open(db_Cached_File_atari_7800, "w"))
+    local db_atari_7800 = open_table_file_for_save(db_Cached_File_atari_7800)
     printTable(atari_7800_table, db_atari_7800)
-    db_atari_7800:close()
+    finish_table_file_save(db_atari_7800)
 
-    local db_atari_5200 = assert(io.open(db_Cached_File_atari_5200, "w"))
+    local db_atari_5200 = open_table_file_for_save(db_Cached_File_atari_5200)
     printTable(atari_5200_table, db_atari_5200)
-    db_atari_5200:close()
+    finish_table_file_save(db_atari_5200)
 
-    local db_atari_2600 = assert(io.open(db_Cached_File_atari_2600, "w"))
+    local db_atari_2600 = open_table_file_for_save(db_Cached_File_atari_2600)
     printTable(atari_2600_table, db_atari_2600)
-    db_atari_2600:close()
+    finish_table_file_save(db_atari_2600)
 
-    local db_atari_lynx = assert(io.open(db_Cached_File_atari_lynx, "w"))
+    local db_atari_lynx = open_table_file_for_save(db_Cached_File_atari_lynx)
     printTable(atari_lynx_table, db_atari_lynx)
-    db_atari_lynx:close()
+    finish_table_file_save(db_atari_lynx)
 
-    local db_colecovision = assert(io.open(db_Cached_File_colecovision, "w"))
+    local db_colecovision = open_table_file_for_save(db_Cached_File_colecovision)
     printTable(colecovision_table, db_colecovision)
-    db_colecovision:close()
+    finish_table_file_save(db_colecovision)
 
-    local db_vectrex = assert(io.open(db_Cached_File_vectrex, "w"))
+    local db_vectrex = open_table_file_for_save(db_Cached_File_vectrex)
     printTable(vectrex_table, db_vectrex)
-    db_vectrex:close()
+    finish_table_file_save(db_vectrex)
 
-    local db_fba = assert(io.open(db_Cached_File_fba, "w"))
+    local db_fba = open_table_file_for_save(db_Cached_File_fba)
     printTable(fba_table, db_fba)
-    db_fba:close()
+    finish_table_file_save(db_fba)
 
-    local db_mame_2003_plus = assert(io.open(db_Cached_File_mame_2003_plus, "w"))
+    local db_mame_2003_plus = open_table_file_for_save(db_Cached_File_mame_2003_plus)
     printTable(mame_2003_plus_table, db_mame_2003_plus)
-    db_mame_2003_plus:close()
+    finish_table_file_save(db_mame_2003_plus)
 
-    local db_mame_2000 = assert(io.open(db_Cached_File_mame_2000, "w"))
+    local db_mame_2000 = open_table_file_for_save(db_Cached_File_mame_2000)
     printTable(mame_2000_table, db_mame_2000)
-    db_mame_2000:close()
+    finish_table_file_save(db_mame_2000)
 
-    local db_neogeo = assert(io.open(db_Cached_File_neogeo, "w"))
+    local db_neogeo = open_table_file_for_save(db_Cached_File_neogeo)
     printTable(neogeo_table, db_neogeo)
-    db_neogeo:close()
+    finish_table_file_save(db_neogeo)
 
-    local db_ngpc = assert(io.open(db_Cached_File_ngpc, "w"))
+    local db_ngpc = open_table_file_for_save(db_Cached_File_ngpc)
     printTable(ngpc_table, db_ngpc)
-    db_ngpc:close()
+    finish_table_file_save(db_ngpc)
 
-    local db_psm = assert(io.open(db_Cached_File_psm, "w"))
+    local db_psm = open_table_file_for_save(db_Cached_File_psm)
     printTable(psm_table, db_psm)
-    db_psm:close()
+    finish_table_file_save(db_psm)
 
-    local db_scummvm = assert(io.open(db_Cached_File_scummvm, "w"))
+    local db_scummvm = open_table_file_for_save(db_Cached_File_scummvm)
     printTable(scummvm_table, db_scummvm)
-    db_scummvm:close()
+    finish_table_file_save(db_scummvm)
 
-    local db_pico8 = assert(io.open(db_Cached_File_pico8, "w"))
+    local db_pico8 = open_table_file_for_save(db_Cached_File_pico8)
     printTable(pico8_table, db_pico8)
-    db_pico8:close()
+    finish_table_file_save(db_pico8)
 
-    local db_atari_st = assert(io.open(db_Cached_File_atari_st, "w"))
+    local db_atari_st = open_table_file_for_save(db_Cached_File_atari_st)
     printTable(atari_st_table, db_atari_st)
-    db_atari_st:close()
+    finish_table_file_save(db_atari_st)
 
-    local db_dos = assert(io.open(db_Cached_File_dos, "w"))
+    local db_dos = open_table_file_for_save(db_Cached_File_dos)
     printTable(dos_table, db_dos)
-    db_dos:close()
+    finish_table_file_save(db_dos)
 
-    local db_easyrpg = assert(io.open(db_Cached_File_easyrpg, "w"))
+    local db_easyrpg = open_table_file_for_save(db_Cached_File_easyrpg)
     printTable(easyrpg_table, db_easyrpg)
-    db_easyrpg:close()
+    finish_table_file_save(db_easyrpg)
 
-    local db_sysapps = assert(io.open(db_Cached_File_sysapps, "w"))
+    local db_sysapps = open_table_file_for_save(db_Cached_File_sysapps)
     printTable(sysapps_table, db_sysapps)
-    db_sysapps:close()
+    finish_table_file_save(db_sysapps)
 
     -- local db_favorites = assert(io.open(db_Cached_File_favorites, "w"))
     -- printTable(favorites_table, db_favorites)
@@ -289,11 +289,10 @@ end
 
 function print_table_system(def_user_db_file, def_table_name)
     -- Create directories - Database Cache
-    if System.doesFileExist(db_Cache_Folder .. (def_user_db_file)) then System.deleteFile(db_Cache_Folder .. (def_user_db_file)) else end
     local db_Cached_File_files = (db_Cache_Folder .. (def_user_db_file))
-    local db_files = assert(io.open(db_Cached_File_files, "w"))
+    local db_files = open_table_file_for_save(db_Cached_File_files)
     printTable((def_table_name), db_files)
-    db_files:close()
+    finish_table_file_save(db_files)
 end
 
 function print_table_recently_played()
@@ -301,101 +300,91 @@ function print_table_recently_played()
     local table_to_save = recently_played_full_table or recently_played_table
 
     -- Create directories - Database Cache
-    if System.doesFileExist(db_Cached_File_recently_played) then System.deleteFile(db_Cached_File_recently_played) else end
-    local db_recently_played = assert(io.open(db_Cached_File_recently_played, "w"))
+    local db_recently_played = open_table_file_for_save(db_Cached_File_recently_played)
     printTable(table_to_save, db_recently_played)
-    db_recently_played:close()
+    finish_table_file_save(db_recently_played)
 end
 
 function print_table_recently_played_pre_launch()
     local db_Cached_File_recently_played = "ux0:/data/RetroFlow/recently_played.lua"
 
     -- Create directories - Database Cache
-    if System.doesFileExist(db_Cached_File_recently_played) then System.deleteFile(db_Cached_File_recently_played) else end
-    local db_recently_played = assert(io.open(db_Cached_File_recently_played, "w"))
+    local db_recently_played = open_table_file_for_save(db_Cached_File_recently_played)
     printTable(recently_played_pre_launch_table, db_recently_played)
-    db_recently_played:close()
+    finish_table_file_save(db_recently_played)
 end
 
 function print_table_renamed_games()
     local db_Cached_File_renamed_games = "ux0:/data/RetroFlow/renamed_games.lua"
 
     -- Create directories - Database Cache
-    if System.doesFileExist(db_Cached_File_renamed_games) then System.deleteFile(db_Cached_File_renamed_games) else end
-    local db_renamed_games = assert(io.open(db_Cached_File_renamed_games, "w"))
+    local db_renamed_games = open_table_file_for_save(db_Cached_File_renamed_games)
     printTable(renamed_games_table, db_renamed_games)
-    db_renamed_games:close()
+    finish_table_file_save(db_renamed_games)
 end
 
 function print_table_launch_overrides()
     local db_Cached_File_launch_overrides = "ux0:/data/RetroFlow/launch_overrides.lua"
 
     -- Create directories - Database Cache
-    if System.doesFileExist(db_Cached_File_launch_overrides) then System.deleteFile(db_Cached_File_launch_overrides) else end
-    local db_launch_overrides = assert(io.open(db_Cached_File_launch_overrides, "w"))
+    local db_launch_overrides = open_table_file_for_save(db_Cached_File_launch_overrides)
     printTable(launch_overrides_table, db_launch_overrides)
-    db_launch_overrides:close()
+    finish_table_file_save(db_launch_overrides)
 end
 
 function print_table_hidden_games()
     local db_Cached_File_hidden_games = "ux0:/data/RetroFlow/hidden_games.lua"
 
     -- Create directories - Database Cache
-    if System.doesFileExist(db_Cached_File_hidden_games) then System.deleteFile(db_Cached_File_hidden_games) else end
-    local db_hidden_games = assert(io.open(db_Cached_File_hidden_games, "w"))
+    local db_hidden_games = open_table_file_for_save(db_Cached_File_hidden_games)
     printTable(hidden_games_table, db_hidden_games)
-    db_hidden_games:close()
+    finish_table_file_save(db_hidden_games)
 end
 
 function print_table_rom_dirs(def_table_name)
     local db_Cached_File_rom_directories = "ux0:/data/RetroFlow/rom_directories.lua"
 
     -- Create directories - Database Cache
-    if System.doesFileExist(db_Cached_File_rom_directories) then System.deleteFile(db_Cached_File_rom_directories) else end
-    local db_rom_directories = assert(io.open(db_Cached_File_rom_directories, "w"))
+    local db_rom_directories = open_table_file_for_save(db_Cached_File_rom_directories)
     table.sort((def_table_name), function(a, b) return (a.v:lower() < b.v:lower()) end)
     printTable((def_table_name), db_rom_directories)
-    db_rom_directories:close()
+    finish_table_file_save(db_rom_directories)
 end
 
 function print_table_collection_files(def_table_name)
     local db_Cached_File_collections = "ux0:/data/RetroFlow/collections.lua"
 
     -- Create directories - Database Cache
-    if System.doesFileExist(db_Cached_File_collections) then System.deleteFile(db_Cached_File_collections) else end
-    local db_collections = assert(io.open(db_Cached_File_collections, "w"))
+    local db_collections = open_table_file_for_save(db_Cached_File_collections)
     -- table.sort((def_table_name), function(a, b) return (a.v:lower() < b.v:lower()) end)
     printTable((def_table_name), db_collections)
-    db_collections:close()
+    finish_table_file_save(db_collections)
 end
 
 function print_table_collection(def_user_db_file, def_table_name)
     local db_Cached_Folder_collections = "ux0:/data/RetroFlow/COLLECTIONS/"
-    if System.doesFileExist(db_Cached_Folder_collections .. (def_user_db_file)) then System.deleteFile(db_Cached_Folder_collections .. (def_user_db_file)) else end
     local db_Cached_File_collections = (db_Cached_Folder_collections .. (def_user_db_file))
-    local db_file_collection = assert(io.open(db_Cached_File_collections, "w"))
+    local db_file_collection = open_table_file_for_save(db_Cached_File_collections)
     printTable((def_table_name), db_file_collection)
-    db_file_collection:close()
+    finish_table_file_save(db_file_collection)
 end
 
 function print_missing_covers()
     local db_Cached_File_missing_covers = "ux0:/data/RetroFlow/TITLES/missing_covers.lua"
 
     -- Create directories - Database Cache
-    if System.doesFileExist(db_Cached_File_missing_covers) then System.deleteFile(db_Cached_File_missing_covers) else end
-    local db_missing_covers = assert(io.open(db_Cached_File_missing_covers, "w"))
+    local db_missing_covers = open_table_file_for_save(db_Cached_File_missing_covers)
     printTable(missing_artwork_table, db_missing_covers)
-    db_missing_covers:close()
+    finish_table_file_save(db_missing_covers)
 end
 
 function print_missing_snaps()
     local db_Cached_File_missing_snaps = "ux0:/data/RetroFlow/TITLES/missing_snaps.lua"
 
     -- Create directories - Database Cache
-    if System.doesFileExist(db_Cached_File_missing_snaps) then System.deleteFile(db_Cached_File_missing_snaps) else end
-    local db_missing_snaps = assert(io.open(db_Cached_File_missing_snaps, "w"))
+    local db_missing_snaps = open_table_file_for_save(db_Cached_File_missing_snaps)
     printTable(missing_artwork_table, db_missing_snaps)
-    db_missing_snaps:close()
+    finish_table_file_save(db_missing_snaps)
 end
 
 -- MAIN PRINT FUNCTION
