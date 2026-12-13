@@ -27,7 +27,7 @@ System.setCpuSpeed(cpu_speed)
 Sound.init()
 
 local working_dir = "ux0:/app"
-local appversion = "8.5.1"
+local appversion = "8.6.0"
 function System.currentDirectory(dir)
     if dir == nil then
         return working_dir
