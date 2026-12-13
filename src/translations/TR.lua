@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "Kapaklar: \nÖzel kapaklar şuradaki oyun klasörlerine kaydedilebilir: 'ux0:/data/RetroFlow/COVERS/'. \n\nArka Planlar: \nÖzel oyun arka planları şuradaki oyun klasörlerine kaydedilebilir: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nDosya adları:\nDosya adı, Uygulama Kimliği ile eşleşmeli veya Uygulama Adı Görüntüleri .png biçiminde olmalıdır.",
 
 ["guide_4_heading"] = "Özel duvar kağıdı ve müzik",
-["guide_4_content"] = "Duvar kağıdı: \nBuraya kaydederek istediğiniz kadar duvar kağıdı ekleyebilirsiniz: 'ux0:/data/RetroFlow/WALLPAPER/'. \nResimler .jpg veya .png formatında olmalı ve boyutu 960px x 544px olmalıdır. \n\nMüzik: \nŞarkılar 'ux0:/data/RetroFlow/MUSIC/' klasörüne eklenebilir. \nMüzik .ogg formatında olmalıdır.",
+["guide_4_content"] = "Duvar kağıdı: \nBuraya kaydederek istediğiniz kadar duvar kağıdı ekleyebilirsiniz: 'ux0:/data/RetroFlow/WALLPAPER/'. \nResimler .jpg veya .png formatında olmalı ve boyutu 960px x 544px olmalıdır. \n\nMüzik: \nŞarkılar 'ux0:/data/RetroFlow/MUSIC/' klasörüne eklenebilir. \nMüzik .ogg / .mp3 formatında olmalıdır.",
 
 ["guide_5_heading"] = "Düğme kombinasyonları",
 ["guide_5_content"] = "Yukarı Ok tuşu: Favori kategorisine atlar \n\nOk tuşu Aşağı + Kare: Bir kategori geri gider \n\nOk tuşu Aşağı + L/R tetikleyicileri: Oyunları alfabetik olarak atla",

@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "Copertine: \nLe copertine personalizzate possono essere salvate nelle cartelle di gioco qui: 'ux0:/data/RetroFlow/COVERS/'. \n\nSfondi: \nGli sfondi di gioco personalizzati possono essere salvati nelle cartelle di gioco qui: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nNomi file:\nIl nome file deve corrispondere all'ID app o le immagini del nome app devono essere in formato .png.",
 
 ["guide_4_heading"] = "Sfondo e musica personalizzati",
-["guide_4_content"] = "Sfondo: \nPuoi aggiungere tutti gli sfondi che vuoi salvandoli qui: 'ux0:/data/RetroFlow/WALLPAPER/'. \nLe immagini devono essere in formato .jpg o .png e le dimensioni devono essere 960px x 544px. \n\nMusica: \nI brani possono essere aggiunti a 'ux0:/data/RetroFlow/MUSIC/'. \nLa musica deve essere in formato .ogg.",
+["guide_4_content"] = "Sfondo: \nPuoi aggiungere tutti gli sfondi che vuoi salvandoli qui: 'ux0:/data/RetroFlow/WALLPAPER/'. \nLe immagini devono essere in formato .jpg o .png e le dimensioni devono essere 960px x 544px. \n\nMusica: \nI brani possono essere aggiunti a 'ux0:/data/RetroFlow/MUSIC/'. \nLa musica deve essere in formato .ogg / .mp3.",
 
 ["guide_5_heading"] = "Scorciatoie di controllo",
 ["guide_5_content"] = "Tasto freccia su: passa alla categoria dei preferiti \n\nTasto freccia giù + quadrato: torna indietro di una categoria \n\nTasto freccia giù + trigger L/R: salta i giochi in ordine alfabetico",

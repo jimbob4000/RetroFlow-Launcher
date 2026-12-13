@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "표지: \n커스텀 표지는 게임 폴더 'ux0:/data/RetroFlow/COVERS/'\n에 저장할 수 있습니다. \n\n배경: \n사용자 지정 게임 배경은 'ux0:/data/RetroFlow/BACKGROUNDS/'\n의 게임 폴더에 저장할 수 있습니다. \n\n파일 이름:\n파일 이름은 앱 ID와 일치하거나 앱 이름 이미지는 .png 형식이어야 합니다.",
 
 ["guide_4_heading"] = "배경화면 및 음악 사용자 지정",
-["guide_4_content"] = "배경 화면: \n여기에 저장하여 원하는 만큼 배경 화면을 추가할 수 있습니다: \n'ux0:/data/RetroFlow/WALLPAPER/'. \n이미지는 .jpg 또는 .png 형식이어야 하며 크기는 960px x 544px이어야 합니다. \n\n음악: \n'ux0:/data/RetroFlow/MUSIC/'에 노래를 추가할 수 있습니다. \n음악은 .ogg 형식이어야 합니다.",
+["guide_4_content"] = "배경 화면: \n여기에 저장하여 원하는 만큼 배경 화면을 추가할 수 있습니다: \n'ux0:/data/RetroFlow/WALLPAPER/'. \n이미지는 .jpg 또는 .png 형식이어야 하며 크기는 960px x 544px이어야 합니다. \n\n음악: \n'ux0:/data/RetroFlow/MUSIC/'에 노래를 추가할 수 있습니다. \n음악은 .ogg / .mp3 형식이어야 합니다.",
 
 ["guide_5_heading"] = "버튼 조합",
 ["guide_5_content"] = "위쪽 화살표 키: 즐겨찾기 카테고리로 건너뛰기 \n\n화살표 키 아래쪽 + 정사각형: 한 카테고리 뒤로 이동 \n\n화살표 키 아래쪽 + L/R 트리거: 알파벳 순으로 게임 건너뛰기",

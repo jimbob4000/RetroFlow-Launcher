@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "Omslag: \nAnpassade omslag kan sparas i spelmapparna här: 'ux0:/data/RetroFlow/COVERS/'. \n\nBakgrunder: \nAnpassade spelbakgrunder kan sparas i spelmapparna här: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nFilnamn:\nFilnamnet måste stämma överens med app-ID eller så måste appnamnbilderna vara i .png-format.",
 
 ["guide_4_heading"] = "Anpassad tapet och musik",
-["guide_4_content"] = "Bakgrund: \nDu kan lägga till så många bakgrundsbilder som du vill genom att spara dem här: 'ux0:/data/RetroFlow/WALLPAPER/'. \nBilder måste vara i .jpg- eller .png-format och storleken ska vara 960px x 544px. \n\nMusik: \nSånger kan läggas till 'ux0:/data/RetroFlow/MUSIC/'. \nMusik måste vara i .ogg-format.",
+["guide_4_content"] = "Bakgrund: \nDu kan lägga till så många bakgrundsbilder som du vill genom att spara dem här: 'ux0:/data/RetroFlow/WALLPAPER/'. \nBilder måste vara i .jpg- eller .png-format och storleken ska vara 960px x 544px. \n\nMusik: \nSånger kan läggas till 'ux0:/data/RetroFlow/MUSIC/'. \nMusik måste vara i .ogg / .mp3-format.",
 
 ["guide_5_heading"] = "Knappkombinationer",
 ["guide_5_content"] = "Pilknapp Upp: Gå till favoritkategorin \n\nPilknapp Ner + Fyrkant: Gå tillbaka en kategori \n\nPilknapp Ner + L/R utlösare: Hoppa över spel i alfabetisk ordning",

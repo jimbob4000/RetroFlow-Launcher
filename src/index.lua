@@ -4104,47 +4104,49 @@ function Shuffle(music_sequential)
     return music_shuffled
 end
 
--- Music -  
+-- Music - .ogg and .mp3 files
+function is_music_file(name)
+    local ext = string.lower(string.match(name, "%.(%w+)$") or "")
+    return ext == "ogg" or ext == "mp3"
+end
+
+-- Music - Remove a track that can't be opened, so it isn't tried again
+local function drop_music_track(name)
+    for _, list in ipairs({music_sequential, music_shuffled}) do
+        for i = #list, 1, -1 do
+            if list[i].name == name then table.remove(list, i) end
+        end
+    end
+end
+
 function PlayMusic()
 
-    -- How many tracks?
+    -- Try tracks until one opens, or none are left
+    while #music_sequential > 0 do
 
-    -- Just 1 - loop
-    if #music_sequential == 1 then
-        if System.doesFileExist(cur_dir .. "/MUSIC/" .. music_sequential[track].name) then
-            sndMusic = Sound.open(cur_dir .. "/MUSIC/" .. music_sequential[track].name)
-            Sound.play(sndMusic, true) -- Loop as only 1 song
+        -- Just 1 track - loop it. More than 1 - don't loop, change track when it ends.
+        local list = music_sequential
+        if #music_sequential > 1 and setMusicShuffle == 1 then
+            list = music_shuffled
         end
 
-    -- More than 1 - don't loop, change track
-    elseif #music_sequential > 1 then
+        -- If reached end, go back to track 1
+        if track > #list then
+            track = 1
+        end
 
-        -- Suffle is on
-        if setMusicShuffle == 1 then
-            
-            -- If reached end, go back to track 1
-            if track > #music_shuffled then
-                track = 1
-            end
-            if System.doesFileExist(cur_dir .. "/MUSIC/" .. music_shuffled[track].name) then
-                sndMusic = Sound.open(cur_dir .. "/MUSIC/" .. music_shuffled[track].name)
-                Sound.play(sndMusic, false) -- Don't loop
-            end
-
-        -- Suffle is off
-        else
-            -- If reached end, go back to track 1
-            if track > #music_sequential then
-                track = 1
-            end
-            if System.doesFileExist(cur_dir .. "/MUSIC/" .. music_sequential[track].name) then
-                sndMusic = Sound.open(cur_dir .. "/MUSIC/" .. music_sequential[track].name)
-                Sound.play(sndMusic, false) -- Don't loop
+        local name = list[track].name
+        local path = cur_dir .. "/MUSIC/" .. name
+        if System.doesFileExist(path) then
+            -- A damaged or unsupported file raises an error
+            local ok, snd = pcall(Sound.open, path)
+            if ok and snd then
+                sndMusic = snd
+                Sound.play(sndMusic, #music_sequential == 1)
+                return
             end
         end
-    else
-
-    -- No tracks - do nothing
+        drop_music_track(name)
     end
 
 end
@@ -4159,11 +4161,11 @@ function init_music_if_needed()
         -- Music - Scan Music Directory
         music_dir = System.listDirectory("ux0:/data/RetroFlow/MUSIC/") or {}
 
-        -- Music - Add to music tracks if ogg
+        -- Music - Add to music tracks if ogg or mp3
         music_sequential = {}
         for i, file in pairs(music_dir) do
             if not file.directory then
-                if string.match(file.name, "%.ogg") then
+                if is_music_file(file.name) then
                     file.name = file.name
                     table.insert(music_sequential, file)
                 end
@@ -4461,7 +4463,7 @@ local lang_default =
 ["guide_3_content"] = "Covers: \nCustom covers can be saved in the game folders here: 'ux0:/data/RetroFlow/COVERS/'. \n\nBackgounds: \nCustom game backgrounds can be saved in the game folders here: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nFilenames:\nThe filename must match the App ID or the App Name Images must be in .png format.",
 
 ["guide_4_heading"] = "Custom wallpaper & music",
-["guide_4_content"] = "Wallpaper: \nYou can add as many wallpapers as you like by saving them here: 'ux0:/data/RetroFlow/WALLPAPER/'. \nImages must be in .jpg or .png format and the size should be 960px x 544px. \n\nMusic: \nSongs can be added to 'ux0:/data/RetroFlow/MUSIC/'. \nMusic must be in .ogg format.",
+["guide_4_content"] = "Wallpaper: \nYou can add as many wallpapers as you like by saving them here: 'ux0:/data/RetroFlow/WALLPAPER/'. \nImages must be in .jpg or .png format and the size should be 960px x 544px. \n\nMusic: \nSongs can be added to 'ux0:/data/RetroFlow/MUSIC/'. \nMusic must be in .ogg or .mp3 format.",
 
 ["guide_5_heading"] = "Control shortcuts",
 ["guide_5_content"] = "DPad Up: Skip to favourites category \n\nDPad Down + Square: Go back one category \n\nDPad Down + L/R triggers: Skip games alphabetically",

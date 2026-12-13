@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "Hoezen: \nAangepaste hoezen kunnen hier in de spelmappen worden opgeslagen: 'ux0:/data/RetroFlow/COVERS/'. \n\nAchtergronden: \nAangepaste game-achtergronden kunnen hier worden opgeslagen in de gamemappen: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nBestandsnamen:\nDe bestandsnaam moet overeenkomen met de app-ID of de app-naamafbeeldingen moeten de .png-indeling hebben.",
 
 ["guide_4_heading"] = "Pas achtergrond en muziek aan",
-["guide_4_content"] = "Achtergrond: \nU kunt zoveel achtergronden toevoegen als u wilt door ze hier op te slaan: 'ux0:/data/RetroFlow/WALLPAPER/'. \nAfbeeldingen moeten de indeling .jpg of .png hebben en de grootte moet 960px x 544px zijn. \n\nMuziek: \nSongs kunnen worden toegevoegd aan 'ux0:/data/RetroFlow/MUSIC/'. \nMuziek moet de .ogg-indeling hebben.",
+["guide_4_content"] = "Achtergrond: \nU kunt zoveel achtergronden toevoegen als u wilt door ze hier op te slaan: 'ux0:/data/RetroFlow/WALLPAPER/'. \nAfbeeldingen moeten de indeling .jpg of .png hebben en de grootte moet 960px x 544px zijn. \n\nMuziek: \nSongs kunnen worden toegevoegd aan 'ux0:/data/RetroFlow/MUSIC/'. \nMuziek moet de .ogg / .mp3-indeling hebben.",
 
 ["guide_5_heading"] = "Knopcombinaties",
 ["guide_5_content"] = "Pijltoets Omhoog: Ga naar de favorietencategorie \n\nPijltoets Omlaag + Vierkant: Ga één categorie terug \n\nPijltoets Omlaag + L/R-triggers: Spellen alfabetisch overslaan",

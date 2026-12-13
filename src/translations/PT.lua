@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "Capas: \nCapas personalizadas podem ser salvas nas pastas do jogo aqui: 'ux0:/data/RetroFlow/COVERS/'. \n\nBackgounds: \nOs fundos de jogo personalizados podem ser salvos nas pastas do jogo aqui: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nNomes de arquivo:\nO nome do arquivo deve corresponder ao ID do aplicativo ou as imagens do nome do aplicativo devem estar no formato .png.",
 
 ["guide_4_heading"] = "Personalizar papel de parede e música",
-["guide_4_content"] = "Papel de parede: \nVocê pode adicionar quantos papéis de parede quiser salvando-os aqui: 'ux0:/data/RetroFlow/WALLPAPER/'. \nAs imagens devem estar no formato .jpg ou .png e o tamanho deve ser 960px x 544px. \n\nMúsica: \nMúsicas podem ser adicionadas a 'ux0:/data/RetroFlow/MUSIC/'. \nA música deve estar no formato .ogg.",
+["guide_4_content"] = "Papel de parede: \nVocê pode adicionar quantos papéis de parede quiser salvando-os aqui: 'ux0:/data/RetroFlow/WALLPAPER/'. \nAs imagens devem estar no formato .jpg ou .png e o tamanho deve ser 960px x 544px. \n\nMúsica: \nMúsicas podem ser adicionadas a 'ux0:/data/RetroFlow/MUSIC/'. \nA música deve estar no formato .ogg / .mp3.",
 
 ["guide_5_heading"] = "Combinações de botões",
 ["guide_5_content"] = "Tecla de seta para cima: pula para a categoria de favoritos \n\nTecla de seta para baixo + quadrado: volta uma categoria \n\nTecla de seta para baixo + gatilhos L/R: pula jogos em ordem alfabética",

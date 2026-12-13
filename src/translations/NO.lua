@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "Omslag: \nEgendefinerte omslag kan lagres i spillmappene her: 'ux0:/data/RetroFlow/COVERS/'. \n\nBakgrunner: \nEgendefinerte spillbakgrunner kan lagres i spillmappene her: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nFilnavn:\nFilnavnet må samsvare med app-ID-en eller appnavnbildene må være i .png-format.",
 
 ["guide_4_heading"] = "Tilpass bakgrunnsbilder og musikk",
-["guide_4_content"] = "Bakgrunn: \nDu kan legge til så mange bakgrunnsbilder du vil ved å lagre dem her: 'ux0:/data/RetroFlow/WALLPAPER/'. \nBildene må være i .jpg- eller .png-format og størrelsen skal være 960px x 544px. \n\nMusikk: \nSanger kan legges til 'ux0:/data/RetroFlow/MUSIC/'. \nMusikk må være i .ogg-format.",
+["guide_4_content"] = "Bakgrunn: \nDu kan legge til så mange bakgrunnsbilder du vil ved å lagre dem her: 'ux0:/data/RetroFlow/WALLPAPER/'. \nBildene må være i .jpg- eller .png-format og størrelsen skal være 960px x 544px. \n\nMusikk: \nSanger kan legges til 'ux0:/data/RetroFlow/MUSIC/'. \nMusikk må være i .ogg / .mp3-format.",
 
 ["guide_5_heading"] = "Knappekombinasjoner",
 ["guide_5_content"] = "Piltast Opp: Hopp til favorittkategorien \n\nPiltast Ned + Firkant: Gå tilbake én kategori \n\nPiltast Ned + V/R-utløsere: Hopp over spill alfabetisk",

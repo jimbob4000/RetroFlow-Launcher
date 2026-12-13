@@ -234,7 +234,7 @@ return {
 ["guide_3_content"] = "封面：\n自定義封面可以保存在此處的遊戲文件夾中：「ux0:/data/RetroFlow/COVERS/」。 \n\n背景：\n自定義遊戲背景可以保存在此處的遊戲文件夾中：\n「ux0:/data/RetroFlow/BACKGROUNDS/」。 \n\n文件名：\n文件名必須與應用 ID 匹配，或者應用名稱圖像必須為 .png 格式。",
 
 ["guide_4_heading"] = "自定義壁紙和音樂",
-["guide_4_content"] = "壁紙：\n您可以在此處保存任意數量的壁紙：「ux0:/data/RetroFlow/WALLPAPER/」。 \n圖片必須為 .jpg 或 .png 格式，尺寸應為 960 像素 x 544 像素。 \n\n音樂：\n歌曲可以添加到「ux0:/data/RetroFlow/MUSIC/」。 \n音樂必須為 .ogg 格式。",
+["guide_4_content"] = "壁紙：\n您可以在此處保存任意數量的壁紙：「ux0:/data/RetroFlow/WALLPAPER/」。 \n圖片必須為 .jpg 或 .png 格式，尺寸應為 960 像素 x 544 像素。 \n\n音樂：\n歌曲可以添加到「ux0:/data/RetroFlow/MUSIC/」。 \n音樂必須為 .ogg / .mp3 格式。",
 
 ["guide_5_heading"] = "按鈕組合",
 ["guide_5_content"] = "向上箭頭鍵：跳至收藏類別 \n\n向下箭頭鍵 + 方形：返回一個類別 \n\n向下箭頭鍵 + L/R 觸發器：按字母順序跳過遊戲",

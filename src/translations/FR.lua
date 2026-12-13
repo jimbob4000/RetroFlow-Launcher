@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "Jaquettes : \nLes jaquettes personnalisées peuvent être enregistrées dans les dossiers des jeux ici: 'ux0:/data/RetroFlow/COVERS/'. \n\nArrière-plans : \nLes arrière-plans de jeu personnalisés peuvent être enregistrés dans les dossiers des jeux ici : 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nNoms de fichiers :\nLe nom de fichier doit correspondre à l'ID ou au nom de l'application. Les images doivent être au format .png.",
 
 ["guide_4_heading"] = "Fond d'écran et musique personnalisés",
-["guide_4_content"] = "Fond d'écran : \nVous pouvez ajouter autant de fonds d'écran que vous le souhaitez en les enregistrant ici : 'ux0:/data/RetroFlow/WALLPAPER/'. \nLes images doivent être au format .jpg ou .png et la taille doit être de 960px x 544px. \n\nMusique : \nLes chansons peuvent être ajoutées à 'ux0:/data/RetroFlow/MUSIC/'. \nLa musique doit être au format .ogg.",
+["guide_4_content"] = "Fond d'écran : \nVous pouvez ajouter autant de fonds d'écran que vous le souhaitez en les enregistrant ici : 'ux0:/data/RetroFlow/WALLPAPER/'. \nLes images doivent être au format .jpg ou .png et la taille doit être de 960px x 544px. \n\nMusique : \nLes chansons peuvent être ajoutées à 'ux0:/data/RetroFlow/MUSIC/'. \nLa musique doit être au format .ogg / .mp3.",
 
 ["guide_5_heading"] = "Raccourcis",
 ["guide_5_content"] = "Flèche vers le haut : passer à la catégorie Favoris \n\nFlèche vers le bas + carré : revenir d'une catégorie \n\nFlèche vers le bas + L/R : sauter les jeux par ordre alphabétique",

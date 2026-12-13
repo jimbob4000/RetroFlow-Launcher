@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "Kannet: \nMukautetut kannet voidaan tallentaa pelikansioihin täällä: 'ux0:/data/RetroFlow/COVERS/'. \n\nTaustat: \nMukautetut pelin taustat voidaan tallentaa pelikansioihin täällä: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nTiedostonimet:\nTiedostonimen on vastattava sovellustunnusta tai sovelluksen nimikuvien on oltava .png-muodossa.",
 
 ["guide_4_heading"] = "Mukautettu taustakuva ja musiikki",
-["guide_4_content"] = "Taustakuva: \nVoit lisätä niin monta taustakuvaa kuin haluat tallentamalla ne tähän: 'ux0:/data/RetroFlow/WALLPAPER/'. \nKuvien on oltava .jpg- tai .png-muodossa ja koon 960 x 544 pikseliä. \n\nMusiikki: \nKappaleet voidaan lisätä kansioon 'ux0:/data/RetroFlow/MUSIC/'. \nMusiikin on oltava .ogg-muodossa.",
+["guide_4_content"] = "Taustakuva: \nVoit lisätä niin monta taustakuvaa kuin haluat tallentamalla ne tähän: 'ux0:/data/RetroFlow/WALLPAPER/'. \nKuvien on oltava .jpg- tai .png-muodossa ja koon 960 x 544 pikseliä. \n\nMusiikki: \nKappaleet voidaan lisätä kansioon 'ux0:/data/RetroFlow/MUSIC/'. \nMusiikin on oltava .ogg / .mp3-muodossa.",
 
 ["guide_5_heading"] = "Ohjauksen pikanäppäimet",
 ["guide_5_content"] = "Nuolinäppäin Ylös: Siirry suosikkikategoriaan \n\nNuolinäppäin alas + neliö: palaa yksi luokka taaksepäin \n\nNuolinäppäin alas + L/R-laukaisimet: Ohita pelit aakkosjärjestyksessä",

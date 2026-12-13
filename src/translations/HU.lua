@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "Borítók: \nSaját játék borítókat ebbe a mappába rakhatsz: 'ux0:/data/RetroFlow/COVERS/'. \n\nHátterek: \nSaját háttereket ebbe a mappába rakhatsz: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nFájlnevek:\nA fájlnévnek egyeznie kell az App ID-vel vagy az App Name képeknek .png formátumban kell lennie.",
 
 ["guide_4_heading"] = "Saját háttérkép és zene",
-["guide_4_content"] = "Háttérkép: \nSaját háttereidet a következő mappába rakhatod: 'ux0:/data/RetroFlow/WALLPAPER/'. \nA képeknek .jpg vagy .png formátumban és 960px x 544px felbontásban kell lenniük.\n\nZenék: \nZenéket a következő mappába rakhatsz: 'ux0:/data/RetroFlow/MUSIC/'. \nA zenéknek .ogg formátumnak kell lenniük.",
+["guide_4_content"] = "Háttérkép: \nSaját háttereidet a következő mappába rakhatod: 'ux0:/data/RetroFlow/WALLPAPER/'. \nA képeknek .jpg vagy .png formátumban és 960px x 544px felbontásban kell lenniük.\n\nZenék: \nZenéket a következő mappába rakhatsz: 'ux0:/data/RetroFlow/MUSIC/'. \nA zenéknek .ogg / .mp3 formátumnak kell lenniük.",
 
 ["guide_5_heading"] = "Gyorsgombok",
 ["guide_5_content"] = "DPad Fel: Kedvenc kategóriára ugrás \n\nDPad Le + Négyzet (Square): Vissza egy kategórival \n\nDPad Le + L/R ravaszok: Játékok ábécé szerinti lépegetése",

@@ -233,7 +233,7 @@ return {
 ["guide_3_content"] = "Covers: \nTilpassede covers kan gemmes i spilmapperne her: 'ux0:/data/RetroFlow/COVERS/'. \n\nBaggrunde: \nTilpassede spilbaggrunde kan gemmes i spilmapperne her: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nFilnavne:\nFilnavnet skal matche app-id'et, eller appnavne-billederne skal være i .png-format.",
 
 ["guide_4_heading"] = "Brugerdefineret tapet og musik",
-["guide_4_content"] = "Tapet: \nDu kan tilføje så mange baggrunde, som du vil, ved at gemme dem her: 'ux0:/data/RetroFlow/WALLPAPER/'. \nBilleder skal være i .jpg- eller .png-format, og størrelsen skal være 960px x 544px. \n\nMusik: \nSange kan tilføjes til 'ux0:/data/RetroFlow/MUSIC/'. \nMusik skal være i .ogg-format.",
+["guide_4_content"] = "Tapet: \nDu kan tilføje så mange baggrunde, som du vil, ved at gemme dem her: 'ux0:/data/RetroFlow/WALLPAPER/'. \nBilleder skal være i .jpg- eller .png-format, og størrelsen skal være 960px x 544px. \n\nMusik: \nSange kan tilføjes til 'ux0:/data/RetroFlow/MUSIC/'. \nMusik skal være i .ogg / .mp3-format.",
 
 ["guide_5_heading"] = "Knapkombinationer",
 ["guide_5_content"] = "Piletast op: Spring til favoritkategorien \n\nPiltast Ned + Firkant: Gå tilbage en kategori \n\nPiltast Ned + L/R udløsere: Spring spil over alfabetisk",

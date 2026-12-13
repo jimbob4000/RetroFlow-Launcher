@@ -235,7 +235,7 @@ return {
 ["guide_3_content"] = "Okładki: \nNiestandardowe okładki można zapisywać w folderach odpowiadających danej platformie tutaj: 'ux0:/data/RetroFlow/COVERS/'. \n\nTła: \nNiestandardowe tła gier można zapisywać w folderach odpowiadających danej platformie tutaj: 'ux0:/data/RetroFlow/BACKGROUNDS/'. \n\nNazwy plików:\nNazwa pliku musi być zgodna z ID aplikacji lub Jej Nazwą co do litery. Okładki i tła muszą być w formacie .png.",
 
 ["guide_4_heading"] = "Niestandardowa tapeta i muzyka",
-["guide_4_content"] = "Tapeta: \nMożesz dodać dowolną liczbę tapet, zapisując je tutaj: ux0:/data/RetroFlow/WALLPAPER/'. \nObrazy muszą być w formacie .jpg lub .png, a ich rozdzielczość powinna wynosić 960 x 544 pikseli. \n\nMuzyka: \nUtwory możesz umieszczać w 'ux0:/data/RetroFlow/MUSIC/'. \nMuszą być one w formacie .ogg.",
+["guide_4_content"] = "Tapeta: \nMożesz dodać dowolną liczbę tapet, zapisując je tutaj: ux0:/data/RetroFlow/WALLPAPER/'. \nObrazy muszą być w formacie .jpg lub .png, a ich rozdzielczość powinna wynosić 960 x 544 pikseli. \n\nMuzyka: \nUtwory możesz umieszczać w 'ux0:/data/RetroFlow/MUSIC/'. \nMuszą być one w formacie .ogg / .mp3.",
 
 ["guide_5_heading"] = "Skróty klawiszowe",
 ["guide_5_content"] = "D-pad w górę: przejdź do kategorii ulubionych \n\nD-pad w dół + kwadrat: cofnij się o jedną kategorię \n\nD-pad w dół + trigger L/P: przeskakuj gry alfabetycznie",
