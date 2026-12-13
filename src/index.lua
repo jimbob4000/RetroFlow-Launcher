@@ -4119,7 +4119,24 @@ local function drop_music_track(name)
     end
 end
 
+-- Music - The current track stays open until closed, even after it ends
+music_track_open = false
+
+function MusicPlaying()
+    return music_track_open and Sound.isPlaying(sndMusic)
+end
+
+-- Music - Close the current track, playing or finished, so its file is released
+function CloseMusic()
+    if music_track_open then
+        Sound.close(sndMusic)
+        music_track_open = false
+    end
+end
+
 function PlayMusic()
+
+    CloseMusic()
 
     -- Try tracks until one opens, or none are left
     while #music_sequential > 0 do
@@ -4142,6 +4159,7 @@ function PlayMusic()
             local ok, snd = pcall(Sound.open, path)
             if ok and snd then
                 sndMusic = snd
+                music_track_open = true
                 Sound.play(sndMusic, #music_sequential == 1)
                 return
             end
@@ -5262,13 +5280,7 @@ end
     end
 
 function FreeMemory()
-    if setMusic == 1 then
-        if #music_sequential > 1 then
-            Sound.close(sndMusic)
-        elseif #music_sequential == 1 then
-            Sound.close(sndMusic)
-        end
-    end
+    CloseMusic()
     Sound.close(click)
     Graphics.freeImage(imgCoverTmp)
     Graphics.freeImage(btnX)
@@ -15704,7 +15716,7 @@ while true do
             
             -- Is it playing?
 
-            if Sound.isPlaying(sndMusic) then
+            if MusicPlaying() then
                 -- Yes - do nothing
             else
                 -- No - go to the next track
@@ -19407,8 +19419,8 @@ while true do
                 elseif menuY == 2 then -- #2 Music
                     if setMusic == 1 then
                         setMusic = 0
-                        if Sound.isPlaying(sndMusic) then
-                            Sound.close(sndMusic)
+                        if MusicPlaying() then
+                            CloseMusic()
                         end
                     else
                         setMusic = 1
@@ -19425,8 +19437,8 @@ while true do
                     if setMusicShuffle == 1 then
                         setMusicShuffle = 0
                         if setMusic == 1 then
-                            if Sound.isPlaying(sndMusic) then
-                                Sound.close(sndMusic)
+                            if MusicPlaying() then
+                                CloseMusic()
                                 track = 1
                                 PlayMusic()
                             end
@@ -19435,8 +19447,8 @@ while true do
                     else
                         setMusicShuffle = 1
                         if setMusic == 1 then
-                            if Sound.isPlaying(sndMusic) then
-                                Sound.close(sndMusic)
+                            if MusicPlaying() then
+                                CloseMusic()
                                 Shuffle(music_sequential)
                                 track = 1
                                 PlayMusic()
@@ -19446,8 +19458,8 @@ while true do
                     end
                 elseif menuY == 4 then -- #4 Skip track
                     if setMusic == 1 then
-                        if Sound.isPlaying(sndMusic) then
-                            Sound.close(sndMusic)
+                        if MusicPlaying() then
+                            CloseMusic()
                             track = track + 1 
                             PlayMusic()
                         end
