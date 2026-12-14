@@ -105,6 +105,8 @@ If you only want to auto-launch **RetroFlow Launcher** every time your PS Vita b
 
 Yes. Install [Return to Launcher](https://github.com/jimbob4000/Vita-Return-to-Launcher), open its companion app, and add RetroFlow to the launcher list and select RetroFlow to open at startup (if you like). The plugin can reopen RetroFlow after a game launched from RetroFlow closes. It can also auto-launch RetroFlow when the Vita starts and hide the LiveArea if desired.
 
+**Tip:** For the best experience set RetroFlow's startup category to the last played game. This will bring you back to where you were before playing the game.
+
 See the [Return to Launcher README](https://github.com/jimbob4000/Vita-Return-to-Launcher#readme) for setup instructions and details about its features.
 <br><br><br>
 
