@@ -40,13 +40,14 @@ RetroFlow lets you integrate retro games into a single launcher without the need
 * Load from cache for faster startup
 * File browser added for setting up game directories
 * Smooth scrolling of game covers
+* Covers load much faster
 * Fully translated
 * Additional 2D list and side-scrolling views
 * Physical Vita game cartridge support
 
  
 **Note:**
-RetroFlow is launched as a homebrew application and does not permanently replace the Vita LiveArea. To automatically open RetroFlow on boot, see the AutoBoot section in the [FAQ's](https://github.com/jimbob4000/RetroFlow-Launcher/blob/main/docs/FAQs.md#can-i-set-retroflow-to-launch-when-the-vita-boots-up).
+RetroFlow runs as a homebrew app and does not replace the PS Vita LiveArea. However, you can hide the LiveArea and have RetroFlow reopen after you close a game by installing the [Return to Launcher plugin](https://github.com/jimbob4000/Vita-Return-to-Launcher). See the [FAQ for setup instructions](https://github.com/jimbob4000/RetroFlow-Launcher/blob/main/docs/FAQs.md#can-retroflow-reopen-after-i-close-a-game).
 
 
 # Quick Start
@@ -193,9 +194,9 @@ Navigate your library using the **DPad** or the **Left Stick** or with the **Tou
 * Some custom backgrounds are available [HERE](https://github.com/andiweli/hexflow-covers/tree/main/Backgrounds)
 You can change your background within the app by going to Settings > Theme > Custom background.
 
-#### Custom  Music:
+#### Custom Music:
 * Songs can be added to `ux0:/data/RetroFlow/MUSIC/`. 
-* Music must be in **.ogg** format.
+* Music can be in **.ogg** or **.mp3** format.
 
 #### Custom Music to get you started:
 * Check out the awesome 6 free-to-use loopable background music tracks by andiweli (a key contributor to the HexFlow and RetroFlow projects).

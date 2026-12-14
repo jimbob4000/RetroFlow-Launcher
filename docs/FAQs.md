@@ -7,6 +7,7 @@
 **🚀 Getting Started:**
 
 * [Can I set RetroFlow to launch when the Vita boots up?](#can-i-set-retroflow-to-launch-when-the-vita-boots-up)
+* [Can RetroFlow reopen after I close a game?](#can-retroflow-reopen-after-i-close-a-game)
 * [Do I need to create bubbles for games?](#do-i-need-to-create-bubbles-for-games)
 * [Can I change the rom folder locations?](#can-i-change-the-rom-folder-locations)
 * [Can I use HexFlow too?](#can-i-use-hexflow-too)
@@ -71,6 +72,11 @@
 * [Vita game cartridge support?](#vita-game-cartridge-support)
 <br><br>
 
+**🎵 Music:**
+
+* [What music formats does RetroFlow support?](#what-music-formats-does-retroflow-support)
+<br><br>
+
 **ℹ️ General Information:**
 
 * [What's the difference between RetroFlow and HexFlow custom?](#whats-the-difference-between-retroflow-and-hexflow-custom)
@@ -84,9 +90,22 @@
 
 ### Can I set RetroFlow to launch when the Vita boots up?
 
-If you want to auto-launch **RetroFlow Launcher** every time your PS Vita boots up, you can use the [**AutoBoot**](https://www.rinnegatamante.eu/vitadb/#/info/261) plugin by Rinnegatamante. 
+Yes, there are a few ways you can do this.
 
-⚠️ **Warning:** Use at your own risk. If AutoBoot causes issues, you may need to access recovery mode to disable it. The title ID for RetroFlow is "RETROFLOW".
+If you want RetroFlow to also reopen when you close a game, then install
+[Return to Launcher](https://github.com/jimbob4000/Vita-Return-to-Launcher).
+See the 'Can RetroFlow reopen after I close a game?' FAQ below for more info.
+
+If you only want to auto-launch **RetroFlow Launcher** every time your PS Vita boots up, you can use the [**AutoBoot**](https://www.rinnegatamante.eu/vitadb/#/info/261) plugin by Rinnegatamante. The title ID for RetroFlow is "RETROFLOW".
+
+⚠️ **Warning:** If either plugin causes problems, hold **L** while booting the Vita to temporarily disable plugins for that session. Then edit your tai config file to remove or disable the problematic plugin.
+<br><br><br>
+
+### Can RetroFlow reopen after I close a game?
+
+Yes. Install [Return to Launcher](https://github.com/jimbob4000/Vita-Return-to-Launcher), open its companion app, and add RetroFlow to the launcher list and select RetroFlow to open at startup (if you like). The plugin can reopen RetroFlow after a game launched from RetroFlow closes. It can also auto-launch RetroFlow when the Vita starts and hide the LiveArea if desired.
+
+See the [Return to Launcher README](https://github.com/jimbob4000/Vita-Return-to-Launcher#readme) for setup instructions and details about its features.
 <br><br><br>
 
 ### Do I need to create bubbles for games?
@@ -526,6 +545,16 @@ If a cartridge is inserted while RetroFlow is running, RetroFlow will automatica
 **Note:** This feature can only be used if your Vita's cartridge slot is not already in use for homebrew.
 
 <br>
+
+---
+
+## 🎵 Music
+<br>
+
+### What music formats does RetroFlow support?
+
+Custom music can be placed in `ux0:/data/RetroFlow/MUSIC/`. RetroFlow supports **.ogg** and **.mp3** files.
+<br><br><br>
 
 ---
 
