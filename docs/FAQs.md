@@ -29,6 +29,8 @@
 * [Adrenaline opens then closes without loading the game?](#adrenaline-opens-then-closes-without-loading-the-game)
 * [Adrenaline - How do I customise the game's boot settings?](#adrenaline---how-do-i-customise-the-games-boot-settings)
 * [Adrenaline - My drivers changed when I updated?](#adrenaline---my-drivers-changed-when-i-updated)
+* [Adrenaline - How do I update to a newer version?](#adrenaline---how-do-i-update-to-a-newer-version)
+* [Adrenaline - "Your Adrenaline module set is not recognised"?](#adrenaline---your-adrenaline-module-set-is-not-recognised)
 * [How do I uninstall Adrenaline Bubble Booter?](#how-do-i-uninstall-adrenaline-bubble-booter)
 <br><br>
 
@@ -219,27 +221,41 @@ To change boot settings for PSP games:
 
 ### Adrenaline - My drivers changed when I updated?
 
-Older versions of Adrenaline Bubble Booter used incorrect labels for the drivers.
+**If you use Adrenaline 8.0.2 by Isage**
 
-RetroFlow version 8.3.0 and higher use the correct driver names. Your existing selections have been migrated, so your games should continue to use the same drivers as before. RetroFlow now also displays the actual driver name being used.
+RetroFlow 8.4.0 to 8.6.0 started the wrong driver for ISO and CSO games. From version 8.7.0, the driver you choose is the driver that is used.
 
-* **INFERNO**: Actually **NP9660**
-* **MARCH33**: Actually **INFERNO**
-* **NP9660**: Actually **MARCH33**
+If a game worked before and doesn't now, change its driver in 'Adrenaline options':
 
-**Adrenaline 8.0.2 by Isage**
+| Your setting | Driver it was really using |
+|---|---|
+| Default or NP9660 | INFERNO |
+| INFERNO | MARCH33 |
+| MARCH33 | NP9660 |
 
-RetroFlow 8.6.0 and older installed an Adrenaline file for 8.0.2 which started the wrong driver for ISO and CSO games. This is now fixed, and the driver you choose is the driver that is used.
+**If your saved drivers changed after a restart**
 
-If a game worked before and doesn't now, choose the driver it was really using:
+RetroFlow 8.4.0 to 8.6.0 could change your saved drivers when the app was restarted. This is fixed in 8.7.0, but RetroFlow can't tell which games were affected, so please check the 'Adrenaline options' for your games.
 
-* **Default** or **NP9660**: Was using **INFERNO**
-* **INFERNO**: Was using **MARCH33**
-* **MARCH33**: Was using **NP9660**
+**If you're updating from an older version of RetroFlow**
 
-**Saved drivers changing after a restart**
+Older versions of Adrenaline Bubble Booter used incorrect names for the drivers. RetroFlow now shows the correct names, and converts your saved settings the first time you open it.
+<br><br><br>
 
-RetroFlow 8.4.0 to 8.6.0 could also change your saved drivers after restarting the app. This is fixed, but RetroFlow can't tell which saved drivers were affected, so please check the 'Adrenaline options' for your games.
+### Adrenaline - How do I update to a newer version?
+
+1. Check the version is supported on the [recommended emulator versions](https://github.com/jimbob4000/RetroFlow-Launcher/blob/main/docs/Recommended-emulator-versions.md) page.
+2. Update RetroFlow first, so it has the matching files.
+3. Install the new Adrenaline VPK, then open Adrenaline once to check it works. It may need to download the PSP firmware again.
+4. Open RetroFlow. If it doesn't install Adrenaline Bubble Booter, go to 'Settings > Scan Settings' and select 'Rescan'.
+5. Restart your Vita when asked.
+<br><br><br>
+
+### Adrenaline - "Your Adrenaline module set is not recognised"?
+
+Your version of Adrenaline isn't supported, or its files have been changed by another app. RetroFlow leaves the files alone, but PSP and PS1 games may not launch.
+
+Install the latest version of RetroFlow and a supported version of Adrenaline, then try again.
 <br><br><br>
 
 ### How do I uninstall Adrenaline Bubble Booter?
@@ -250,6 +266,8 @@ RetroFlow 8.4.0 to 8.6.0 could also change your saved drivers after restarting t
 4. On your Vita, delete the files within this folder: `ux0:app/PSPEMUCFW/sce_module`.
 5. Copy the contents of the sce_module folder from the extracted ZIP file into `ux0:app/PSPEMUCFW/sce_module`.
 6. Restart your Vita for the changes to take effect.
+
+**Note:** RetroFlow will install Adrenaline Bubble Booter again the next time it scans for games.
 
 <br>
 

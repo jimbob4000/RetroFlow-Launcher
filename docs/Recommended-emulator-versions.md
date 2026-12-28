@@ -38,14 +38,14 @@ Adrenaline is recommended for playing PSP and PS1 games. In order to launch Adre
 
 **Adrenaline 7 by TheOfficialFloW**
 
-* If you're using an older, version of Adrenaline, install the official version linked below.
+* If you're using an older version of Adrenaline, install the official version linked below.
 
 [Download link](https://github.com/TheOfficialFloW/Adrenaline/releases/tag/v7)
 <br><br>
 
 **Adrenaline 8.1.0 or 8.0.2 by Isage**
 
-* This version of Adrenaline is currently in active development.
+* Adrenaline by Isage is currently in active development.
 * Versions 8.1.0 and 8.0.2 are supported. Versions 8.0.0, 8.0.1 and nightly builds are not.
 * If you are on a higher version and experience issues, please downgrade to 8.1.0, or wait for a RetroFlow compatibility update.
 * After changing your Adrenaline version, open RetroFlow so it can install the matching files, then restart your Vita when asked.
