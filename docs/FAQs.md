@@ -69,6 +69,7 @@
 * [How do I add disc based games?](#how-do-i-add-disc-based-games)
 * [How do I add MS-DOS games?](#how-do-i-add-ms-dos-games)
 * [How do I add EasyRPG games?](#how-do-i-add-easyrpg-games)
+* [How do I add ReBOX games?](#how-do-i-add-rebox-games)
 * [PS1 and RetroArch, how do I set it up?](#ps1-and-retroarch-how-do-i-set-it-up)
 * [Can I change the Mega Drive name to Genesis?](#can-i-change-the-mega-drive-name-to-genesis)
 * [Vita game cartridge support?](#vita-game-cartridge-support)
@@ -516,7 +517,7 @@ Nintendo 64, Super Nintendo, Nintendo Entertainment System, Game Boy Advance, Ga
 Sega Dreamcast, Sega CD, PC Engine CD, TurboGrafx-CD, Commodore Amiga, Commodore 64, ZX Spectrum.
 
 **Systems using alternative identification:**
-PS Vita, PSP, PlayStation, PlayStation Mobile, FBA 2012, MAME 2003 Plus, MAME 2000, Neo Geo (FBA 2012), ScummVM, PICO-8, NDS.
+PS Vita, PSP, PlayStation, PlayStation Mobile, ReBOX, FBA 2012, MAME 2003 Plus, MAME 2000, Neo Geo (FBA 2012), ScummVM, PICO-8, NDS.
 <br>
 
 ---
@@ -550,6 +551,22 @@ EasyRPG games should be saved in .zip format.
 
 Place the game zip files in your configured EasyRPG ROM folder and then rescan your games.
 
+<br><br><br>
+
+### How do I add ReBOX games?
+
+ReBOX version 1.3.0 or newer is required to launch games from RetroFlow.
+
+ReBOX uses non-merged MAME sets, version 0.260 or newer, in .zip or .7z format.
+
+1. Place the games and any BIOS files they need in `ux0:/data/RetroFlow/ROMS/ReBOX`. If your games are already in `ux0:/data/rebox/roms`, choose that folder in 'Scan settings > Edit game directories' instead.
+2. Rescan your games.
+
+To also see your games in ReBOX's own list, add the RetroFlow folder in ReBOX under 'Settings > Folders'.
+
+Don't rename the files, ReBOX needs the original names (e.g., "sf2.zip"). RetroFlow will show the full game titles.
+
+BIOS files are hidden from the game list. If a clone doesn't have its own cover, the cover for the original game is downloaded.
 <br><br><br>
 
 ### PS1 and RetroArch, how do I set it up?

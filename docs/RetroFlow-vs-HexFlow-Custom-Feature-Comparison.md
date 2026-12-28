@@ -28,6 +28,7 @@ The comparison may be biased towards RetroFlow, if in doubt, try them both.
 | FAKE-08 | ✅ | ✅ |
 | Flycast | ✅ | ✅ |
 | mGBA | ❌ | ❌ |
+| ReBOX | ✅ | ❌ |
 | RetroArch   | ✅ | ✅ |
 | ScummVM | ✅ | ✅ |
 | **🎮 Game Categories** |

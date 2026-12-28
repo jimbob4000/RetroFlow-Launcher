@@ -22,6 +22,15 @@ For the best experience, I recommend these specific versions.
 
 <br><br>
 
+## ReBOX
+**Version 1.3.0 or newer**
+
+* Older versions of ReBOX don't support launching games from RetroFlow.
+
+[Download latest version](https://github.com/Reyanon/ReBOX/releases)
+
+<br><br>
+
 ## ScummVM: 
 **Version 2.6.1**
 

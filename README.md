@@ -21,7 +21,7 @@ RetroFlow lets you integrate retro games into a single launcher without the need
 * **Commodore**: Commodore Amiga, Commodore 64.
 * **Bandai**: WonderSwan, WonderSwan Color.
 * **Microsoft**: MS-DOS.
-* **Arcade**: FBA 2012, MAME 2003 Plus, MAME 2000.
+* **Arcade**: ReBOX, FBA 2012, MAME 2003 Plus, MAME 2000.
 * **Other systems**: MSX, MSX2, ZX Spectrum, ColecoVision, Vectrex, ScummVM, EasyRPG, PICO-8.
 
 
@@ -79,8 +79,9 @@ For full setup instructions, see the Installation & Setup section below.
 * [FAKE-08](https://github.com/jtothebell/fake-08/releases) is required for PICO-8 games.
 * [ScummVM](https://www.scummvm.org/downloads/) is required for ScummVM games.  Recommended version: [2.6.1](https://github.com/jimbob4000/RetroFlow-Launcher/blob/main/docs/Recommended-emulator-versions.md).
 * [DSVita](https://github.com/Grarak/DSVita) is required for Nintnedo DS games.
-* [Azahar](https://github.com/Grarak/azahar) is required for Nintnedo 3DS games.
+* [Azahar](https://github.com/Grarak/azahar) is required for Nintendo 3DS games.
 * [EasyRPG Player](https://www.rinnegatamante.eu/vitadb/#/info/5) is required for EasyRPG games.
+* [ReBOX](https://github.com/Reyanon/ReBOX/releases) is required for ReBOX arcade games. Version 1.3.0 or newer is required.
 
 
 
@@ -116,6 +117,11 @@ For best results it's recommended that your games are named using the **no-intro
 
 #### DSVita & Azahar
 * The default and recommended ROM directories are `ux0:data/dsvita` and `ux0:/data/azahar/roms`. If you use a different directory you may not be able to fully configure the game settings in DSVita.
+
+#### ReBOX
+* The default ROM directory is `ux0:/data/RetroFlow/ROMS/ReBOX`. If your games are already in `ux0:/data/rebox/roms`, choose that folder in 'Edit game directories' instead.
+* To also see your games in ReBOX's own list, add the RetroFlow folder in ReBOX under 'Settings > Folders'.
+* Don't rename the .zip or .7z files, ReBOX needs the original MAME names, e.g. `sf2.zip`.
 
 
 ## 5. Rescan to find your games
