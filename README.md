@@ -74,7 +74,7 @@ For full setup instructions, see the Installation & Setup section below.
 
 
 ## 2. Install any other necessary apps
-* [Adrenaline v7](https://github.com/TheOfficialFloW/Adrenaline/releases/tag/v7) by TheOfficialFloW or [Adrenaline v8.0.2](https://github.com/isage/Adrenaline/releases/tag/v8.0.2) by Isage, for PSP and PS1 games. (Other versions unsupported).
+* [Adrenaline v7](https://github.com/TheOfficialFloW/Adrenaline/releases/tag/v7) by TheOfficialFloW or [Adrenaline v8.1.0](https://github.com/isage/Adrenaline/releases/tag/v8.1.0) / [v8.0.2](https://github.com/isage/Adrenaline/releases/tag/v8.0.2) by Isage, for PSP and PS1 games. (Other versions unsupported).
 * [DaedalusX64](https://github.com/Rinnegatamante/DaedalusX64-vitaGL/releases) is required for N64 games. 
 * [RetroArch](https://www.retroarch.com/index.php?page=platforms) is supported for selected retro systems. Recommended version: [1.9.4](https://github.com/jimbob4000/RetroFlow-Launcher/blob/main/docs/Recommended-emulator-versions.md).
 * [Emu4Vita++](https://github.com/noword/Emu4VitaPlus) is supported for selected retro systems. Version 0.71 or newer is required.
