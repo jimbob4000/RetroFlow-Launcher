@@ -78,7 +78,7 @@ For full setup instructions, see the Installation & Setup section below.
 * [Flycast](https://www.psx-place.com/threads/release-flycast-vita-v-1-0-3-sega-dreamcast-emulator-for-psvita-pstv.38180/) is required to play Dreamcast games. Also see the [compatibility list](https://newflycast.rinnegatamante.it/)  as not all games are playable yet.
 * [FAKE-08](https://github.com/jtothebell/fake-08/releases) is required for PICO-8 games.
 * [ScummVM](https://www.scummvm.org/downloads/) is required for ScummVM games.  Recommended version: [2.6.1](https://github.com/jimbob4000/RetroFlow-Launcher/blob/main/docs/Recommended-emulator-versions.md).
-* [DSVita](https://github.com/Grarak/DSVita) is required for Nintnedo DS games.
+* [DSVita](https://github.com/Grarak/DSVita) is required for Nintendo DS games.
 * [Azahar](https://github.com/Grarak/azahar) is required for Nintendo 3DS games.
 * [EasyRPG Player](https://www.rinnegatamante.eu/vitadb/#/info/5) is required for EasyRPG games.
 * [ReBOX](https://github.com/Reyanon/ReBOX/releases) is required for ReBOX arcade games. Version 1.3.0 or newer is required.
