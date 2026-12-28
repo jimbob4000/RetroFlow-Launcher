@@ -221,7 +221,8 @@ The lua code is interpreted by RetroFlow's [custom build of Lua Player Plus](htt
 * andiweli: [HEXFlow Covers database](https://github.com/andiweli/hexflow-covers)
 * DRok17: for his work on bubble builders.
 * Rinnegatamante: for tips and support with Lua.  
-* Leecherman: for his work on AdrBubbleBooter and the [PSP ISO Renamer](https://sites.google.com/site/theleecherman/PSPISORenamer)
+* [shoui520](https://github.com/shoui520): for the updated Adrenaline Bubble Booter plugins for Adrenaline 8, from their version of [Adrenaline Bubble Manager](https://github.com/shoui520/AdrenalineBubbleManager).
+* ONElua and all the contributors to the original [Adrenaline Bubble Manager](https://github.com/ONElua/AdrenalineBubbleManager).
 * BlackSheepBoy69: for sharing tips and code from [HexFlow Launcher Unofficial Custom](https://github.com/BlackSheepBoy69/HexFlow-Launcher-Unofficial-Custom)
 
 #### Translations
