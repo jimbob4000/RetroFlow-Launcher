@@ -27,7 +27,7 @@ System.setCpuSpeed(cpu_speed)
 Sound.init()
 
 local working_dir = "ux0:/app"
-local appversion = "8.7.0"
+local appversion = "8.8.0"
 function System.currentDirectory(dir)
     if dir == nil then
         return working_dir
@@ -95,6 +95,7 @@ romDir_Default =
 ["Atari_ST"] = "ux0:/data/RetroFlow/ROMS/Atari - ST",
 ["DOS"] = "ux0:/data/RetroFlow/ROMS/DOS",
 ["EasyRPG"] = "ux0:/data/RetroFlow/ROMS/EasyRPG",
+["ReBOX"] = "ux0:/data/RetroFlow/ROMS/ReBOX",
 }
 
 adr_partition_table =
@@ -228,6 +229,10 @@ if System.doesFileExist("ux0:/data/RetroFlow/rom_directories.lua") then
         if romUserDir.Nintendo_3DS == nil then
             -- Set to Azahar folder rather than RetroFlow folder as Azahar doesn't support custom directories yet.
             romUserDir.Nintendo_3DS = "ux0:/data/azahar/roms"
+        end
+
+        if romUserDir.ReBOX == nil then
+            romUserDir.ReBOX = romDir_Default.ReBOX
         end
 
         if romUserDir.Pico8 == nil then
@@ -922,18 +927,22 @@ SystemsToScan =
     },
     [48] = 
     {
-        -- ["apptype"] = 48,
-        ["table"] = "fav_count",
-        -- ["user_db_file"] = "",
-        -- ["romFolder"] = "",
-        -- ["localCoverPath"] = "",
-        -- ["onlineCoverPathSystem"] = "",
-        -- ["Missing_Cover"] = "",
+        ["apptype"] = 48,
+        ["table"] = "rebox_table",
+        ["user_db_file"] = "db_rebox.lua",
+        ["romFolder"] = romUserDir.ReBOX,
+        ["localCoverPath"] = covDir .. "ReBOX" .. "/",
+        ["localSnapPath"] = snapDir .. "ReBOX" .. "/",
+        ["localIconPath"] = iconDir .. "ReBOX" .. "/",
+        ["onlineCoverPathSystem"] = "https://raw.githubusercontent.com/jimbob4000/hexflow-covers/main/Covers/Retro/MAME/Covers/",
+        ["onlineSnapPathSystem"] = "https://raw.githubusercontent.com/jimbob4000/hexflow-covers/main/Covers/Retro/MAME/Named_Snaps/",
+        ["Missing_Cover"] = "missing_cover_rebox.png",
+        ["icon"] = "icon_rebox.png",
     },
     [49] = 
     {
         -- ["apptype"] = 49,
-        ["table"] = "recently_played_table",
+        ["table"] = "fav_count",
         -- ["user_db_file"] = "",
         -- ["romFolder"] = "",
         -- ["localCoverPath"] = "",
@@ -943,6 +952,16 @@ SystemsToScan =
     [50] = 
     {
         -- ["apptype"] = 50,
+        ["table"] = "recently_played_table",
+        -- ["user_db_file"] = "",
+        -- ["romFolder"] = "",
+        -- ["localCoverPath"] = "",
+        -- ["onlineCoverPathSystem"] = "",
+        -- ["Missing_Cover"] = "",
+    },
+    [51] = 
+    {
+        -- ["apptype"] = 51,
         ["table"] = "search_results_table",
         -- ["user_db_file"] = "",
         -- ["romFolder"] = "",
@@ -1099,6 +1118,7 @@ count_of_get_snaps = syscount - 6 -- Minus psm and vita too
             atari_lynx_table = {},
             colecovision_table = {},
             vectrex_table = {},
+            rebox_table = {},
             fba_table = {},
             mame_2003_plus_table = {},
             mame_2000_table = {},
@@ -1165,8 +1185,9 @@ count_of_get_snaps = syscount - 6 -- Minus psm and vita too
                                 if ext then ext = "." .. ext:lower() end
                                 
                                 -- Check if excluded
+                                -- Bio-ship Paladin (bioship.zip) is a game, not a BIOS
                                 if not (ext and excluded_lookup[ext]) and
-                                   not file.name:lower():find("bios") then
+                                   (not file.name:lower():find("bios") or file.name:lower():find("^bioship")) then
                                     
                                     -- Check extension filter
                                     local include_file = false
@@ -1641,6 +1662,9 @@ if not System.doesFileExist(db_Folder .. "/neogeo.db") then
 end
 if not System.doesFileExist(db_Folder .. "/fba_2012.db") then
     System.copyFile("app0:/addons/fba_2012.db", db_Folder .. "/fba_2012.db")
+end
+if not System.doesFileExist(db_Folder .. "/rebox_mame_0289.db") then
+    System.copyFile("app0:/addons/rebox_mame_0289.db", db_Folder .. "/rebox_mame_0289.db")
 end
 if not System.doesFileExist(db_Folder .. "/scummvm_2026_03.db") then
     System.copyFile("app0:/addons/scummvm_2026_03.db", db_Folder .. "/scummvm_2026_03.db")
@@ -2919,7 +2943,7 @@ function load_cover_models_for_app_type(def_apptype)
         load_psx_cover_models_if_needed()
     elseif def_apptype == 11 then
         load_gb_cover_models_if_needed()
-    elseif def_apptype == 5 or def_apptype == 6 or def_apptype == 7 or def_apptype == 8 or def_apptype == 9 or def_apptype == 10 or def_apptype == 12 or def_apptype == 17 or def_apptype == 18 or def_apptype == 19 or def_apptype == 20 or def_apptype == 21 or def_apptype == 34 or def_apptype == 35 or def_apptype == 36 or def_apptype == 38 or def_apptype == 43 or def_apptype == 44 or def_apptype == 45 or def_apptype == 46 or def_apptype == 47 then
+    elseif def_apptype == 5 or def_apptype == 6 or def_apptype == 7 or def_apptype == 8 or def_apptype == 9 or def_apptype == 10 or def_apptype == 12 or def_apptype == 17 or def_apptype == 18 or def_apptype == 19 or def_apptype == 20 or def_apptype == 21 or def_apptype == 34 or def_apptype == 35 or def_apptype == 36 or def_apptype == 38 or def_apptype == 43 or def_apptype == 44 or def_apptype == 45 or def_apptype == 46 or def_apptype == 47 or def_apptype == 48 then
         load_variable_cover_models_if_needed()
     elseif def_apptype == 13 or def_apptype == 14 or def_apptype == 15 or def_apptype == 16 then
         load_md_cover_models_if_needed()
@@ -3321,7 +3345,7 @@ local temp_import = false
 local fav_count_dirty = true
 
 -- Settings
-START_CATEGORY_LAST_PLAYED = 49
+START_CATEGORY_LAST_PLAYED = -1 -- Not a category number, so it never clashes with one
 local startCategory = 1
 local setReflections = 1
 local setSounds = 1
@@ -3345,6 +3369,7 @@ local setAdrPSButton = 0 -- 0 Menu
 local showHidden = 0 -- 0 Off
 local showCollections = 1 -- On
 startCategory_collection = "not_set"
+saved_start_category_name = nil
 setTime = 0 -- 24 hour
 
 local filterGames = 0 -- All
@@ -3366,6 +3391,51 @@ crc_db_tables = {}
 crc_results_table = {}
 user_crc_table = {}
 
+-- 8.8.0 added ReBOX before FBA 2012, and gave "Last played game" its own number
+-- Only used for settings saved before the start category was saved by name
+function convert_old_start_category(def_category)
+    if def_category == 49 then
+        return START_CATEGORY_LAST_PLAYED
+    end
+    -- Before 8.5.0 there was no 3DS category
+    if def_category >= 9 and not System.doesFileExist("ux0:/data/RetroFlow/CACHE/db_n3ds.lua") then
+        def_category = def_category + 1
+    end
+    if def_category >= 42 then
+        def_category = def_category + 1
+    end
+    return def_category
+end
+
+-- The start category is saved by name, so adding new systems can't change it
+function start_category_to_name(def_category)
+    if def_category == START_CATEGORY_LAST_PLAYED then
+        return "Last_Played_Game"
+    elseif def_category >= 52 then
+        return "Collection" -- The collection name is saved in Startup_Collection
+    end
+    local category = CategoryVisibilityByShowCat and CategoryVisibilityByShowCat[def_category]
+    return category and category.key or "PS_Vita"
+end
+
+function start_category_from_name(def_name)
+    if def_name == "Last_Played_Game" then
+        return START_CATEGORY_LAST_PLAYED
+    elseif def_name == "Collection" then
+        for i, file in ipairs(collection_files) do
+            if file.table_name == startCategory_collection then
+                return 51 + i
+            end
+        end
+    end
+    for _, category in ipairs(CategoryVisibilityDefinitions) do
+        if category.key == def_name then
+            return category.showcat
+        end
+    end
+    return 0 -- Not found, use All
+end
+
 function SaveSettings()
 
     local file_config = assert(io.open(cur_dir .. "/config.dat", "w"), "Failed to open config.dat")
@@ -3373,17 +3443,12 @@ function SaveSettings()
     if file_config ~= nil then
         settings = {} 
 
-        if startCategory >= 51 then
-            Collection_CatNum = startCategory - 50
-            if startCategory_collection_renamed ~= nil then
-                startCategory_collection = startCategory_collection_renamed
+        if startCategory >= 52 then
+            Collection_CatNum = startCategory - 51
+            if collection_files and collection_files[Collection_CatNum] and collection_files[Collection_CatNum].table_name ~= nil then
+                startCategory_collection = collection_files[Collection_CatNum].table_name
             else
-                if collection_files and collection_files[Collection_CatNum] and collection_files[Collection_CatNum].table_name ~= nil then
-                    startCategory_collection = collection_files[Collection_CatNum].table_name
-                else
-                    startCategory_collection = "not_set"
-                end
-
+                startCategory_collection = "not_set"
             end
         else
             startCategory_collection = "not_set"
@@ -3420,6 +3485,7 @@ function SaveSettings()
         "\nExtract_PSP_backgrounds=" .. setPSPExtractBG .. " " .. 
         "\nShow_cores=" .. setShowCores .. " " .. 
         "\nScan_cartridges" .. setScanCartridges .. " " .. 
+        "\nStartup_Category=" .. start_category_to_name(startCategory) .. " " .. 
         "\nStartup_Collection=" .. startCategory_collection -- MUST ALWAYS BE LAST -- the config is split into a table using number values which this setting does not have. Need to add proper ini file reading
 
         file_config:write(settings)
@@ -3453,12 +3519,14 @@ if System.doesFileExist(cur_dir .. "/config.dat") then
     local getHomebrews = settingValue[7]; if getHomebrews ~= nil then showHomebrews = getHomebrews end
     local getStartupScan = settingValue[8]; if getStartupScan ~= nil then startupScan = getStartupScan end
     local getCategory = settingValue[9]; if getCategory ~= nil then startCategory = getCategory end
+    saved_start_category_name = string.match(str, "\nStartup_Category=([%w_]+)")
+    if saved_start_category_name == nil then startCategory = convert_old_start_category(startCategory) end
 
     -- Error handling: validate startCategory against ShowCat count
     -- If getCategory is higher than available categories, default to 0
-    if startCategory >= 51 then
+    if startCategory >= 52 then
         -- For collection categories, validate the collection exists
-        local Collection_CatNum = startCategory - 50
+        local Collection_CatNum = startCategory - 51
         if collection_files == nil or collection_files[Collection_CatNum] == nil then
             startCategory = 0
         end
@@ -3494,10 +3562,7 @@ if System.doesFileExist(cur_dir .. "/config.dat") then
 
 
     -- Get startup collection table name
-    if string.match(str, "Startup_Collection=Collection_") then
-        str_minus_preceding_setting = str:match("Startup_Collection..+$")
-        startCategory_collection = str_minus_preceding_setting:gsub("Startup_Collection=", ""):gsub(" /n..+", "")
-    end
+    startCategory_collection = string.match(str, "\nStartup_Collection=([^\r\n]+)") or "not_set"
 
 
 else
@@ -3578,14 +3643,15 @@ CategoryVisibilityDefinitions = {
     { showcat = 39, key = "Atari_Lynx", label_key = "Atari_Lynx", app_type = 31 },
     { showcat = 40, key = "ColecoVision", label_key = "ColecoVision", app_type = 32 },
     { showcat = 41, key = "Vectrex", label_key = "Vectrex", app_type = 33 },
-    { showcat = 42, key = "FBA_2012", label_key = "FBA_2012", app_type = 34 },
-    { showcat = 43, key = "MAME_2003Plus", label_key = "MAME_2003Plus", app_type = 35 },
-    { showcat = 44, key = "MAME_2000", label_key = "MAME_2000", app_type = 36 },
-    { showcat = 45, key = "Neo_Geo", label_key = "Neo_Geo", app_type = 37 },
-    { showcat = 46, key = "Neo_Geo_Pocket_Color", label_key = "Neo_Geo_Pocket_Color", app_type = 38 },
-    { showcat = 47, key = "System_Apps", label_key = "System_Apps", app_type = 42 },
-    { showcat = 48, key = "Favorites", label_key = "Favorites" },
-    { showcat = 49, key = "Recently_Played", label_key = "Recently_Played" },
+    { showcat = 42, key = "ReBOX", label_key = "ReBOX", app_type = 48 },
+    { showcat = 43, key = "FBA_2012", label_key = "FBA_2012", app_type = 34 },
+    { showcat = 44, key = "MAME_2003Plus", label_key = "MAME_2003Plus", app_type = 35 },
+    { showcat = 45, key = "MAME_2000", label_key = "MAME_2000", app_type = 36 },
+    { showcat = 46, key = "Neo_Geo", label_key = "Neo_Geo", app_type = 37 },
+    { showcat = 47, key = "Neo_Geo_Pocket_Color", label_key = "Neo_Geo_Pocket_Color", app_type = 38 },
+    { showcat = 48, key = "System_Apps", label_key = "System_Apps", app_type = 42 },
+    { showcat = 49, key = "Favorites", label_key = "Favorites" },
+    { showcat = 50, key = "Recently_Played", label_key = "Recently_Played" },
 }
 
 CategoryVisibilityByShowCat = {}
@@ -3760,18 +3826,18 @@ end
 function is_category_visible(def_showcat)
     if def_showcat == nil then
         return false
-    elseif def_showcat == 50 then
+    elseif def_showcat == 51 then
         return false
     elseif def_showcat == 0 then
         return showAll == 1
     elseif def_showcat == 2 then
         return showHomebrews == 1
-    elseif def_showcat == 47 then
+    elseif def_showcat == 48 then
         return showSysApps == 1
-    elseif def_showcat == 49 then
+    elseif def_showcat == 50 then
         return showRecentlyPlayed == 1
-    elseif def_showcat >= 51 then
-        return is_collection_visible(def_showcat - 50)
+    elseif def_showcat >= 52 then
+        return is_collection_visible(def_showcat - 51)
     end
 
     local key = category_visibility_key(def_showcat)
@@ -3783,9 +3849,9 @@ function set_category_visible(def_showcat, def_visible)
         showAll = def_visible and 1 or 0
     elseif def_showcat == 2 then
         showHomebrews = def_visible and 1 or 0
-    elseif def_showcat == 47 then
+    elseif def_showcat == 48 then
         showSysApps = def_visible and 1 or 0
-    elseif def_showcat == 49 then
+    elseif def_showcat == 50 then
         showRecentlyPlayed = def_visible and 1 or 0
     else
         local key = category_visibility_key(def_showcat)
@@ -3821,11 +3887,11 @@ function build_visible_category_options()
                 return 1
             elseif category.showcat == 2 then
                 return 2
-            elseif category.showcat == 47 then
-                return 3
             elseif category.showcat == 48 then
-                return 4
+                return 3
             elseif category.showcat == 49 then
+                return 4
+            elseif category.showcat == 50 then
                 return 5
             end
             return 6
@@ -3861,7 +3927,7 @@ end
 function count_visible_base_categories()
     local total = 0
     for _, category in pairs(CategoryVisibilityDefinitions) do
-        if category.showcat ~= 0 and category.showcat ~= 48 and category.showcat ~= 49 and is_category_visible(category.showcat) == true then
+        if category.showcat ~= 0 and category.showcat ~= 49 and category.showcat ~= 50 and is_category_visible(category.showcat) == true then
             total = total + 1
         end
     end
@@ -3875,7 +3941,7 @@ function ensure_at_least_one_visible_category()
 end
 
 function category_has_items(def_showcat)
-    if def_showcat == 48 then
+    if def_showcat == 49 then
         refresh_fav_count_table()
     end
 
@@ -3888,7 +3954,7 @@ function is_category_selectable(def_showcat)
         return false
     elseif def_showcat == 0 then
         return true
-    elseif def_showcat >= 51 then
+    elseif def_showcat >= 52 then
         return category_has_items(def_showcat)
     end
     return category_has_items(def_showcat)
@@ -3901,12 +3967,12 @@ function step_category(def_showcat, def_direction)
         if collection_count == 0 then
             return def_showcat
         elseif def_direction > 0 then
-            if def_showcat >= 51 and def_showcat < max_category then
+            if def_showcat >= 52 and def_showcat < max_category then
                 return def_showcat + 1
             end
-            return 51
+            return 52
         else
-            if def_showcat > 51 and def_showcat <= max_category then
+            if def_showcat > 52 and def_showcat <= max_category then
                 return def_showcat - 1
             end
             return max_category
@@ -4068,22 +4134,18 @@ else
 end
 
 
-collection_files_start_match = 0
-
-if #collection_files > 0 then
-    for i, file in pairs (collection_files) do
-        if string.match(file.table_name, startCategory_collection) then
-            collection_files_start_match = i
-        else
-        end
-    end
-
+-- Find the start category from its saved name
+if saved_start_category_name ~= nil then
+    startCategory = start_category_from_name(saved_start_category_name)
 else
+    if startCategory_collection ~= "not_set" then
+        startCategory = start_category_from_name("Collection")
+    end
+    SaveSettings()
 end
 
-if collection_files_start_match > 0 and is_collection_visible(collection_files_start_match) == true then
-    showCat = 50 + collection_files_start_match
-    startCategory = syscount + collection_files_start_match
+if startCategory == START_CATEGORY_LAST_PLAYED then
+    showCat = 1 -- Changed once the games have loaded
 else
     showCat = startCategory
 end
@@ -4331,6 +4393,7 @@ local lang_default =
 ["Atari_Lynx"] = "Atari Lynx",
 ["ColecoVision"] = "ColecoVision",
 ["Vectrex"] = "Vectrex",
+["ReBOX"] = "ReBOX",
 ["FBA_2012"] = "FBA 2012",
 ["MAME_2003Plus"] = "MAME 2003 Plus",
 ["Neo_Geo"] = "Neo Geo",
@@ -4398,6 +4461,7 @@ local lang_default =
 ["MD_Game"] = "Sega Mega Drive Game",
 ["SMS_Game"] = "Sega Master System Game",
 ["GG_Game"] = "Sega Game Gear Game",
+["ReBOX_Game"] = "ReBOX Game",
 ["MAME_2000_Game"] = "MAME 2000 Game",
 ["Amiga_Game"] = "Amiga Game",
 ["TurboGrafx_16_Game"] = "TurboGrafx-16 Game",
@@ -4561,6 +4625,7 @@ local lang_default =
 ["Emulator_not_installed_DaedalusX64"] = "You need to install DaedalusX64 to play this game.",
 ["Emulator_not_installed_Flycast"] = "You need to install Flycast to play this game.",
 ["Emulator_not_installed_Azahar"] = "You need to install Azahar to play this game.",
+["Emulator_not_installed_ReBOX"] = "You need to install ReBOX to play this game.",
 ["Emulator_not_installed_DSVita"] = "You need to install DSVita to play this game.",
 ["Emulator_not_installed_EasyRPG"] = "You need to install EasyRPG to play this game.",
 ["Emulator_not_installed_Emu4Vita"] = "You need to install Emu4Vita++ to play this game.",
@@ -5446,19 +5511,20 @@ function xCatLookup(CatNum)  -- Credit to BlackSheepBoy69 - CatNum = Showcat
     elseif CatNum == 39 then    return  atari_lynx_table
     elseif CatNum == 40 then    return  colecovision_table
     elseif CatNum == 41 then    return  vectrex_table
-    elseif CatNum == 42 then    return  fba_table
-    elseif CatNum == 43 then    return  mame_2003_plus_table
-    elseif CatNum == 44 then    return  mame_2000_table
-    elseif CatNum == 45 then    return  neogeo_table
-    elseif CatNum == 46 then    return  ngpc_table
-    elseif CatNum == 47 then    return  sysapps_table
-    elseif CatNum == 48 then    return  fav_count
-    elseif CatNum == 49 then    return  recently_played_table
-    elseif CatNum == 50 then    return  search_results_table -- Table also used for random game selection
+    elseif CatNum == 42 then    return  rebox_table
+    elseif CatNum == 43 then    return  fba_table
+    elseif CatNum == 44 then    return  mame_2003_plus_table
+    elseif CatNum == 45 then    return  mame_2000_table
+    elseif CatNum == 46 then    return  neogeo_table
+    elseif CatNum == 47 then    return  ngpc_table
+    elseif CatNum == 48 then    return  sysapps_table
+    elseif CatNum == 49 then    return  fav_count
+    elseif CatNum == 50 then    return  recently_played_table
+    elseif CatNum == 51 then    return  search_results_table -- Table also used for random game selection
 
     -- COLLECTIONS
-    elseif CatNum >= 51 and CatNum <= collection_syscount then
-        Collection_CatNum = CatNum - 50
+    elseif CatNum >= 52 and CatNum <= collection_syscount then
+        Collection_CatNum = CatNum - 51
         return _G[collection_files[Collection_CatNum].table_name]
 
     else             return files_table_no_sysapps -- Hide sys apps from all list
@@ -5508,22 +5574,23 @@ CATEGORY_TABLE_NAMES = {
     [39] = "atari_lynx_table",
     [40] = "colecovision_table",
     [41] = "vectrex_table",
-    [42] = "fba_table",
-    [43] = "mame_2003_plus_table",
-    [44] = "mame_2000_table",
-    [45] = "neogeo_table",
-    [46] = "ngpc_table",
-    [47] = "sysapps_table",
-    [48] = "fav_count",
-    [49] = "recently_played_table",
-    [50] = "search_results_table",
+    [42] = "rebox_table",
+    [43] = "fba_table",
+    [44] = "mame_2003_plus_table",
+    [45] = "mame_2000_table",
+    [46] = "neogeo_table",
+    [47] = "ngpc_table",
+    [48] = "sysapps_table",
+    [49] = "fav_count",
+    [50] = "recently_played_table",
+    [51] = "search_results_table",
 }
 
 function xCatTableNameLookup(CatNum)
     if CatNum == 0 then
         return "files_table_no_sysapps"
-    elseif CatNum >= 51 and CatNum <= collection_syscount then
-        local Collection_CatNum = CatNum - 50
+    elseif CatNum >= 52 and CatNum <= collection_syscount then
+        local Collection_CatNum = CatNum - 51
         if collection_files[Collection_CatNum] then
             return collection_files[Collection_CatNum].table_name
         end
@@ -5536,8 +5603,8 @@ end
 
 -- STARTUP CATEGORY - Keep the settings label in one place for both drawing and left/right changes.
 function startup_category_label(def_category)
-    if def_category >= 51 then
-        local Collection_CatNum = def_category - 50
+    if def_category >= 52 then
+        local Collection_CatNum = def_category - 51
         if collection_files[Collection_CatNum] then
             return collection_files[Collection_CatNum].display_name
         end
@@ -5571,7 +5638,7 @@ function startup_category_options()
     if collection_files then
         for Collection_CatNum = 1, #collection_files do
             if is_collection_visible(Collection_CatNum) == true then
-            table.insert(options, 50 + Collection_CatNum)
+            table.insert(options, 51 + Collection_CatNum)
             end
         end
     end
@@ -5629,8 +5696,8 @@ function xCatNumFromTableName(def_table_name)
     end
 
     if collection_files and collection_syscount then
-        for collection_showcat = 51, collection_syscount do
-            local Collection_CatNum = collection_showcat - 50
+        for collection_showcat = 52, collection_syscount do
+            local Collection_CatNum = collection_showcat - 51
             if collection_files[Collection_CatNum] and collection_files[Collection_CatNum].table_name == def_table_name then
                 return collection_showcat
             end
@@ -5766,7 +5833,7 @@ function apply_last_played_startup_category()
     local last_played = recently_played_table and recently_played_table[1]
     local launch_showcat = resolve_last_played_showcat(last_played)
 
-    if launch_showcat == 48 then
+    if launch_showcat == 49 then
         refresh_fav_count_table()
     end
 
@@ -5862,21 +5929,22 @@ function xCatDbFileLookup(CatNum)  -- Credit to BlackSheepBoy69 - CatNum = Showc
     elseif CatNum == 39 then    return  "db_atari_lynx.lua"
     elseif CatNum == 40 then    return  "db_colecovision.lua"
     elseif CatNum == 41 then    return  "db_vectrex.lua"
-    elseif CatNum == 42 then    return  "db_fba.lua"
-    elseif CatNum == 43 then    return  "db_mame_2003_plus.lua"
-    elseif CatNum == 44 then    return  "db_mame_2000.lua"
-    elseif CatNum == 45 then    return  "db_neogeo.lua"
-    elseif CatNum == 46 then    return  "db_ngpc.lua"
-    elseif CatNum == 47 then    return  "db_sysapps.lua"
+    elseif CatNum == 42 then    return  "db_rebox.lua"
+    elseif CatNum == 43 then    return  "db_fba.lua"
+    elseif CatNum == 44 then    return  "db_mame_2003_plus.lua"
+    elseif CatNum == 45 then    return  "db_mame_2000.lua"
+    elseif CatNum == 46 then    return  "db_neogeo.lua"
+    elseif CatNum == 47 then    return  "db_ngpc.lua"
+    elseif CatNum == 48 then    return  "db_sysapps.lua"
     else
     end
-    -- elseif CatNum == 48 then    return fav_count
-    -- elseif CatNum == 49 then    return recently_played_table
-    -- elseif CatNum == 50 then    return search_results_table
+    -- elseif CatNum == 49 then    return fav_count
+    -- elseif CatNum == 50 then    return recently_played_table
+    -- elseif CatNum == 51 then    return search_results_table
 
     -- -- COLLECTIONS
-    -- elseif CatNum >= 51 and CatNum <= collection_syscount then
-    --     Collection_CatNum = CatNum - 50
+    -- elseif CatNum >= 52 and CatNum <= collection_syscount then
+    --     Collection_CatNum = CatNum - 51
     --     return _G[collection_files[Collection_CatNum].table_name]
 
     -- else             return files_table
@@ -5930,9 +5998,10 @@ function xAppNumTableLookup(AppTypeNum)
     elseif AppTypeNum == 45 then return dos_table
     elseif AppTypeNum == 46 then return easyrpg_table
     elseif AppTypeNum == 47 then return n3ds_table
-    elseif AppTypeNum == 48 then return fav_count
-    elseif AppTypeNum == 49 then return recently_played_table
-    elseif AppTypeNum == 50 then return search_results_table
+    elseif AppTypeNum == 48 then return rebox_table
+    elseif AppTypeNum == 49 then return fav_count
+    elseif AppTypeNum == 50 then return recently_played_table
+    elseif AppTypeNum == 51 then return search_results_table
     else return homebrews_table
     end
 end
@@ -5984,6 +6053,7 @@ function xAppDbFileLookup(AppTypeNum)
     elseif AppTypeNum == 45 then return "db_dos.lua"
     elseif AppTypeNum == 46 then return "db_easyrpg.lua"
     elseif AppTypeNum == 47 then return "db_n3ds.lua"
+    elseif AppTypeNum == 48 then return "db_rebox.lua"
     else return "db_homebrews.lua"
     end
 end
@@ -6039,6 +6109,7 @@ function xAppNumCRCLookupDB(AppTypeNum)
     -- elseif AppTypeNum == 45 then return "crc_db_dos.lua"             -- dos_table
     -- elseif AppTypeNum == 46 then return "crc_db_easyrpg.lua"         -- easyrpg_table
     -- elseif AppTypeNum == 47 then return "crc_db_n3ds.lua"             -- n3ds_table
+    -- elseif AppTypeNum == 48 then return "crc_db_rebox.lua"            -- rebox_table
     else
         return false
     end
@@ -6141,6 +6212,7 @@ function xAppNumTableLookup_Missing_Cover(AppTypeNum)
     elseif AppTypeNum == 45 then return "missing_cover_dos"
     elseif AppTypeNum == 46 then return "missing_cover_easyrpg"
     elseif AppTypeNum == 47 then return "missing_cover_3ds"
+    elseif AppTypeNum == 48 then return "missing_cover_rebox"
     else return "missing_cover_homebrew"
     end
 end
@@ -6813,6 +6885,31 @@ function launch_Azahar()
     if launch_check_game_available == true then
         prepare_for_launch()
         System.executeUri("psgm:play?titleid=AZAHARPSV" .. "&param=" .. rom_location)
+        System.exit()
+    end
+    ::continue::
+end
+
+function launch_ReBOX()
+    -- Launch preflight check
+    check_app_installed("RBOX00001", lang_lines.Emulator_not_installed_ReBOX)
+    if launch_check_app_installed == false then
+        goto continue
+    end
+
+    check_game_available(rom_location)
+
+    if launch_check_game_available == true then
+        -- ReBOX reads the game path from this file when it starts, then deletes it
+        System.createDirectory("ux0:/data/rebox")
+        local request = io.open("ux0:/data/rebox/rbx_game", "w")
+        if request then
+            request:write(rom_location)
+            request:close()
+        end
+
+        prepare_for_launch()
+        System.executeUri("psgm:play?titleid=RBOX00001")
         System.exit()
     end
     ::continue::
@@ -7969,6 +8066,7 @@ function count_loading_tasks()
                 QuickGameList.atari_lynx_table =        quickScanGames(SystemsToScan[31].romFolder, 0)
                 QuickGameList.colecovision_table =      quickScanGames(SystemsToScan[32].romFolder, 0)
                 QuickGameList.vectrex_table =           quickScanGames(SystemsToScan[33].romFolder, 0)
+                QuickGameList.rebox_table =             quickScanGames(SystemsToScan[48].romFolder, 0, true, ".zip", ".7z")
                 QuickGameList.fba_table =               quickScanGames(SystemsToScan[34].romFolder, 0)
                 QuickGameList.mame_2003_plus_table =    quickScanGames(SystemsToScan[35].romFolder, 0)
                 QuickGameList.mame_2000_table =         quickScanGames(SystemsToScan[36].romFolder, 0)
@@ -8171,6 +8269,7 @@ function Full_Game_Scan()
     atari_lynx_table = {}
     colecovision_table = {}
     vectrex_table = {}
+    rebox_table = {}
     fba_table = {}
     mame_2003_plus_table = {}
     mame_2000_table = {}
@@ -10774,6 +10873,11 @@ function Full_Game_Scan()
                             end
                         end
 
+                        -- ReBOX sets saved without a title are looked up again, a newer database may know them
+                        if (def) == 48 and game_title_db_match and game_title_db_match.name == romname_noExtension then
+                            game_title_db_match = nil
+                        end
+
                         -- If no cached match found, check SQL database
                         if game_title_db_match == nil then
                             if has_sql_db then
@@ -10784,7 +10888,7 @@ function Full_Game_Scan()
                                 end
 
                                 local sql_db_search_mame = "\"" .. sql_lookup_name .. "\""
-                                local search_term = "SELECT title FROM games where filename is "  .. sql_db_search_mame
+                                local search_term = "SELECT title FROM games where filename = "  .. sql_db_search_mame
                                 local sql_db_search_result = Database.execQuery(db, search_term)
 
                                 if next(sql_db_search_result) == nil then
@@ -10826,6 +10930,10 @@ function Full_Game_Scan()
                         -- Check for BIOS files once with case-insensitive pattern
                         local title_lower = title:lower()
                         local is_bios = title_lower:find("bios") ~= nil
+                        if (def) == 48 then
+                            -- The ReBOX database tags BIOS and device files, some games have BIOS in their title
+                            is_bios = title:sub(1, 6) == "[BIOS]"
+                        end
                         
                         if not is_bios then
                             table.insert(folders_table, file)
@@ -11473,6 +11581,7 @@ function Full_Game_Scan()
             Scan_Rom_Simple         (31, QuickGameList.atari_lynx_table,            atari_lynx_table)
             Scan_Rom_Simple         (32, QuickGameList.colecovision_table,          colecovision_table)
             Scan_Rom_Simple         (33, QuickGameList.vectrex_table,               vectrex_table)
+            Scan_Rom_DB_Lookup      (48, QuickGameList.rebox_table,                 rebox_table, "rebox.lua", "rebox_mame_0289.db")
             Scan_Rom_DB_Lookup      (34, QuickGameList.fba_table,                   fba_table, "fba_2012.lua", "fba_2012.db")
             Scan_Rom_DB_Lookup      (35, QuickGameList.mame_2003_plus_table,        mame_2003_plus_table, "mame_2003_plus.lua", "mame_2003_plus.db")
             Scan_Rom_DB_Lookup      (36, QuickGameList.mame_2000_table,             mame_2000_table, "mame_2000.lua", "mame_2000.db")
@@ -11530,6 +11639,7 @@ function Full_Game_Scan()
     table.sort(atari_lynx_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
     table.sort(colecovision_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
     table.sort(vectrex_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
+    table.sort(rebox_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
     table.sort(fba_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
     table.sort(mame_2003_plus_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
     table.sort(mame_2000_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
@@ -11568,7 +11678,7 @@ function Full_Game_Scan()
             cleansed_table_count = cleansed_table_count +1
         end
 
-        while cleansed_table_count <= 49 do
+        while cleansed_table_count <= 50 do
             remove_uneccessary_keys_before_cache(xAppNumTableLookup(cleansed_table_count))
         end
 
@@ -11950,6 +12060,7 @@ function import_cached_DB()
     atari_lynx_table = {}
     colecovision_table = {}
     vectrex_table = {}
+    rebox_table = {}
     fba_table = {}
     mame_2003_plus_table = {}
     mame_2000_table = {}
@@ -12019,6 +12130,7 @@ function import_cached_DB()
     import_cached_DB_tables("db_atari_lynx.lua", atari_lynx_table)
     import_cached_DB_tables("db_colecovision.lua", colecovision_table)
     import_cached_DB_tables("db_vectrex.lua", vectrex_table)
+    import_cached_DB_tables("db_rebox.lua", rebox_table)
     import_cached_DB_tables("db_fba.lua", fba_table)
     import_cached_DB_tables("db_mame_2003_plus.lua", mame_2003_plus_table)
     import_cached_DB_tables("db_mame_2000.lua", mame_2000_table)
@@ -12076,6 +12188,7 @@ function import_cached_DB()
     table.sort(atari_lynx_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
     table.sort(colecovision_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
     table.sort(vectrex_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
+    table.sort(rebox_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
     table.sort(fba_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
     table.sort(mame_2003_plus_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
     table.sort(mame_2000_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
@@ -12545,7 +12658,7 @@ function GetNameAndAppTypeSelected() -- Credit to BlackSheepBoy69 - This gives a
     end
 
 
-    if showCat == 50 and #search_results_table == 0 then
+    if showCat == 51 and #search_results_table == 0 then
         if random_game_selected == false then
             app_title = lang_lines.Search_No_Results
         else
@@ -12559,7 +12672,7 @@ end
 function GetInfoSelected()
 
     if next(xCatLookup(showCat)) ~= nil then
-        -- if showCat == 48 then
+        -- if showCat == 49 then
         --     create_fav_count_table(files_table)
         -- end
 
@@ -12763,25 +12876,25 @@ function AddOrRemoveFavorite()
 
         -- Update and cache tables
 
-        if showCat >= 1 and showCat <= 46 then
+        if showCat >= 1 and showCat <= 47 then
             -- Update live favorites for game category tables and cache
             update_favorites_table_system(xCatLookup(showCat))
             update_cached_table(xCatDbFileLookup(showCat), xCatLookup(showCat))
         
         -- Favourites
-        elseif showCat == 48 then
+        elseif showCat == 49 then
             -- Find game in other tables and update
             update_favorites_table_favorites(xAppNumTableLookup(apptype))
             update_cached_table(xAppDbFileLookup(apptype), xAppNumTableLookup(apptype))
 
         -- Recent
-        elseif showCat == 49 then
+        elseif showCat == 50 then
             -- Find game in other tables and update
             update_favorites_table_recent(xAppNumTableLookup(apptype))
             update_cached_table(xAppDbFileLookup(apptype), xAppNumTableLookup(apptype))
 
         -- Search results
-        elseif showCat == 50 then
+        elseif showCat == 51 then
             update_favorites_table_system(search_results_table)
 
             -- Find game in other tables and update
@@ -12789,7 +12902,7 @@ function AddOrRemoveFavorite()
             update_cached_table(xAppDbFileLookup(apptype), xAppNumTableLookup(apptype))
 
         -- Collections
-        elseif showCat >= 51 then
+        elseif showCat >= 52 then
             if xCatLookup(showCat)[p].favourite == true then 
                 xCatLookup(showCat)[p].favourite=false
             else
@@ -12833,7 +12946,7 @@ function AddOrRemoveHidden(def_hide_game_flag)
     fav_count_dirty = true
 
     -- Recent cat
-    if showCat == 49 then
+    if showCat == 50 then
 
         -- Update recent table
         if #recently_played_table ~= nil then
@@ -12933,7 +13046,7 @@ function refresh_after_hide_unhide(def_name, def_app_type, def_hide_game_flag)
     end
 
     fav_count_dirty = true
-    if showCat == 48 then
+    if showCat == 49 then
         refresh_fav_count_table()
     end
 
@@ -13400,12 +13513,7 @@ function QuickOverride_Category(tmpappcat)
 
     -- Instant cover update - Credit BlackSheepBoy69
     if xCatLookup(showCat)[p] ~= nil then
-        Threads.addTask(xCatLookup(showCat)[p], {
-        Type = "ImageLoad",
-        Path = xCatLookup(showCat)[p].icon_path,
-        Table = xCatLookup(showCat)[p],
-        Index = "ricon"
-        })
+        reload_cover_image(xCatLookup(showCat)[p])
     end
 
 end
@@ -13469,6 +13577,40 @@ function OverrideCategory()
     end
 end
 
+
+-- Clones without their own artwork can use the artwork of the original game
+function rebox_parent_name(def_name)
+    local db_path = "ux0:/data/RetroFlow/DATABASES/rebox_mame_0289.db"
+    if not System.doesFileExist(db_path) then
+        return nil
+    end
+
+    local rebox_db = Database.open(db_path)
+    local result = Database.execQuery(rebox_db, "SELECT parent FROM games where filename = \"" .. def_name .. "\"")
+    Database.close(rebox_db)
+
+    if result and result[1] and result[1].parent and result[1].parent ~= "" then
+        return result[1].parent
+    end
+    return nil
+end
+
+function download_rebox_parent_artwork(def_online_path, def_name, def_file)
+    if System.doesFileExist(def_file) then
+        local artwork = System.openFile(def_file, FREAD)
+        local artwork_size = System.sizeFile(artwork)
+        System.closeFile(artwork)
+        if artwork_size >= 1024 then
+            return
+        end
+        System.deleteFile(def_file)
+    end
+
+    local parent = rebox_parent_name(def_name)
+    if parent then
+        Network.downloadFile(def_online_path .. parent .. ".png", def_file)
+    end
+end
 
 function DownloadArtwork(missing_artwork_table)
 
@@ -13555,6 +13697,9 @@ function DownloadArtwork(missing_artwork_table)
                     add_artwork_name_candidate(file.name_title_search)
                 else
                     add_artwork_name_candidate(file.name)
+                end
+                if file.app_type == 48 then
+                    add_artwork_name_candidate(rebox_parent_name(file.name))
                 end
 
                 if online_artwork_path ~= "" then
@@ -13825,8 +13970,8 @@ function get_predicted_cover_width(app_type, icon_path)
     elseif app_type == 31 then -- atari lynx
         predicted_width = math.floor((267 / 320) * fv_cover_height + 0.5)
 
-    elseif app_type == 34 or app_type == 35 or app_type == 36 then 
-        -- fba, mame, mame, 
+    elseif app_type == 34 or app_type == 35 or app_type == 36 or app_type == 48 then 
+        -- fba, mame, mame, rebox
         predicted_width = math.floor((223 / 300) * fv_cover_height + 0.5)
 
     elseif app_type == 39 then 
@@ -14405,7 +14550,7 @@ local function DrawCover(x, y, text, icon, sel, apptype, cur_p)
                 Render.drawModel(modCoverPSXNoref, x + extrax, y + extray, -5 - extraz - zoom, 0, math.deg(rot), 0)
                 Render.drawModel(modBoxPSXNoref, x + extrax, y + extray, -5 - extraz - zoom, 0, math.deg(rot), 0)
             end
-        elseif apptype==5 or apptype==6 or apptype==7 or apptype==8 or apptype==9 or apptype==10 or apptype==12 or apptype==17 or apptype==18 or apptype==19 or apptype==20 or apptype==21 or apptype==34 or apptype==35 or apptype==36 or apptype==38 or apptype==43 or apptype==44 or apptype==45 or apptype==46 or apptype==47 then
+        elseif apptype==5 or apptype==6 or apptype==7 or apptype==8 or apptype==9 or apptype==10 or apptype==12 or apptype==17 or apptype==18 or apptype==19 or apptype==20 or apptype==21 or apptype==34 or apptype==35 or apptype==36 or apptype==38 or apptype==43 or apptype==44 or apptype==45 or apptype==46 or apptype==47 or apptype==48 then
             -- Get closest cover: N64, Snes, Nes, GBA, GBC, GB, Sega CD, TG16, TG CD, PCE, PCE CD, Amiga, FBA, Mame 2003, Mame 2000, nds, atari st, dos, easyrpg
             if setReflections == 1 then
                 Render.useTexture(closestBox(), icon)
@@ -14540,6 +14685,13 @@ function queue_cover_image_load(file)
     end
 end
 
+-- Load a cover again after its image has changed. The old image has to be released first,
+-- because the loader keeps an image that is already in use.
+function reload_cover_image(file)
+    free_loaded_icon(file)
+    queue_cover_image_load(file)
+end
+
 -- LAST PLAYED GAME - On a last-played startup jump, load the selected cover first, then nearby covers.
 -- The range is clamped so jumps near the start/end of a table do not overrun.
 function prewarm_covers_around_position(def)
@@ -14581,6 +14733,7 @@ function FreeIcons()
         scummvm_table, pico8_table, c64_table, wswan_col_table, wswan_table,
         msx2_table, msx1_table, zxs_table, atari_7800_table, atari_5200_table,
         atari_2600_table, atari_lynx_table, colecovision_table, vectrex_table,
+        rebox_table,
         fba_table, mame_2003_plus_table, mame_2000_table, neogeo_table,
         ngpc_table, atari_st_table, dos_table, easyrpg_table, sysapps_table,
         recently_played_table, homebrews_table, search_results_table
@@ -14593,7 +14746,7 @@ function FreeIcons()
     end
 
     if collection_count > 0 then
-        for collection_showcat = 51, collection_syscount do
+        for collection_showcat = 52, collection_syscount do
             for k, v in pairs(xCatLookup(collection_showcat) or {}) do
                 free_loaded_icon(v)
             end
@@ -14669,6 +14822,9 @@ function DownloadSingleCover()
                 Network.downloadFile(onlineCoverspath .. xCatLookup(showCat)[p].name_title_search:gsub("%s+", '%%20') .. ".png", "ux0:/data/RetroFlow/" .. name_title .. ".png")
             else
                 Network.downloadFile(onlineCoverspath .. name_title:gsub("%s+", '%%20') .. ".png", "ux0:/data/RetroFlow/" .. name_title .. ".png")
+                if xCatLookup(showCat)[p].app_type == 48 then
+                    download_rebox_parent_artwork(onlineCoverspath, name_title, "ux0:/data/RetroFlow/" .. name_title .. ".png")
+                end
             end
         end
         
@@ -14699,12 +14855,7 @@ function DownloadSingleCover()
             end
 
             -- Instant cover update - Credit BlackSheepBoy69
-            Threads.addTask((def_table_name)[app_idx], {
-            Type = "ImageLoad",
-            Path = (def_table_name)[app_idx].icon_path,
-            Table = (def_table_name)[app_idx],
-            Index = "ricon"
-            })
+            reload_cover_image((def_table_name)[app_idx])
 
             update_cached_table((def_user_db_file), (def_table_name))
 
@@ -14734,12 +14885,7 @@ function DownloadSingleCover()
             end
 
             -- Instant cover update - Credit BlackSheepBoy69
-            Threads.addTask(recently_played_table[app_idx], {
-            Type = "ImageLoad",
-            Path = recently_played_table[app_idx].icon_path,
-            Table = recently_played_table[app_idx],
-            Index = "ricon"
-            })
+            reload_cover_image(recently_played_table[app_idx])
 
             update_cached_table_recently_played()
 
@@ -14757,7 +14903,7 @@ function DownloadSingleCover()
 
         end
 
-        function update_cvrfound_showcats_collections()
+        function update_cvrfound_showcats_mixed()
             local apptitle = xCatLookup(showCat)[app_idx].apptitle
             if System.doesFileExist(coverspath .. apptitle .. ".png") then
                 xCatLookup(showCat)[app_idx].icon_path=coverspath .. apptitle .. ".png"
@@ -14768,14 +14914,15 @@ function DownloadSingleCover()
             end
 
             -- Instant cover update - Credit BlackSheepBoy69
-            Threads.addTask(xCatLookup(showCat)[app_idx], {
-            Type = "ImageLoad",
-            Path = xCatLookup(showCat)[app_idx].icon_path,
-            Table = xCatLookup(showCat)[app_idx],
-            Index = "ricon"
-            })
+            reload_cover_image(xCatLookup(showCat)[app_idx])
 
-            -- update_cached_table_recently_played()
+            -- Update recently played cover if found
+            key = find_game_table_pos_key(recently_played_table, app_titleid)
+            if key ~= nil then
+                recently_played_table[key].icon_path=coverspath .. app_titleid .. ".png"
+                recently_played_table[key].cover = true
+                update_cached_table_recently_played()
+            end
 
             -- Update game's category cover if found
             if #xAppNumTableLookup(apptype) ~= nil then
@@ -14794,31 +14941,17 @@ function DownloadSingleCover()
         if cvrfound==1 then
             if showCat == 2 then -- Homebrew do nothing
                 
-            elseif showCat >= 1 and showCat <= 46 then
+            elseif showCat >= 1 and showCat <= 47 then
                 -- Normal systems
                 update_cvrfound_showcats(xCatLookup(showCat), xCatDbFileLookup(showCat))
 
-            elseif showCat == 48 then 
-                -- Favourites
-                update_cvrfound_showcats(fav_count, "db_files.lua")
-
-            elseif showCat == 49 then 
+            elseif showCat == 50 then 
                 -- Recent
                 update_cvrfound_showcats_recent()
 
-            elseif showCat == 50 then 
-                -- Search results
-                update_cvrfound_showcats(search_results_table, "db_files.lua")
-
-            elseif showCat >= 51 then
-                -- Collections
-
-                -- Update main game categories
-                update_cvrfound_showcats_collections()
-
             else
-                -- All cat
-                update_cvrfound_showcats(files_table, "db_files.lua")
+                -- All, favourites, search results and collections
+                update_cvrfound_showcats_mixed()
             end
 
 
@@ -14912,6 +15045,9 @@ function DownloadSingleSnap()
                 Network.downloadFile(onlineSnapPath .. xCatLookup(showCat)[p].name_title_search:gsub("%s+", '%%20') .. ".png", "ux0:/data/RetroFlow/" .. name_title .. ".png")
             else
                 Network.downloadFile(onlineSnapPath .. name_title:gsub("%s+", '%%20') .. ".png", "ux0:/data/RetroFlow/" .. name_title .. ".png")
+                if xCatLookup(showCat)[p].app_type == 48 then
+                    download_rebox_parent_artwork(onlineSnapPath, name_title, "ux0:/data/RetroFlow/" .. name_title .. ".png")
+                end
             end
         end
         
@@ -15542,41 +15678,41 @@ function sync_cartridge_state(def_titleid, def_inserted)
     sync_cartridge_state_in_table(fav_count, def_titleid, def_inserted)
 
     if collection_files and collection_syscount then
-        for collection_showcat = 51, collection_syscount do
+        for collection_showcat = 52, collection_syscount do
             sync_cartridge_state_in_table(xCatLookup(collection_showcat), def_titleid, def_inserted)
         end
     end
 end
 
 function current_category_supports_cartridge_jump()
-    return showCat == 0 or showCat == 1 or showCat == 48 or showCat == 49 or (showCat >= 51 and showCat <= collection_syscount)
+    return showCat == 0 or showCat == 1 or showCat == 49 or showCat == 50 or (showCat >= 52 and showCat <= collection_syscount)
 end
 
 function skip_empty_collection_categories(def_direction)
-    if collection_count == 0 or showCat < 51 or showCat > collection_syscount then
+    if collection_count == 0 or showCat < 52 or showCat > collection_syscount then
         return
     end
 
     local checked_collections = 0
     local collection_table = xCatLookup(showCat)
-    while showCat >= 51 and showCat <= collection_syscount and (collection_table == nil or next(collection_table) == nil) and checked_collections < collection_count do
+    while showCat >= 52 and showCat <= collection_syscount and (collection_table == nil or next(collection_table) == nil) and checked_collections < collection_count do
         if def_direction > 0 then
             if showCat < collection_syscount then
                 showCat = showCat + 1
             elseif filterGames == 1 then
-                showCat = 51
+                showCat = 52
             elseif showAll == 0 then
                 showCat = 1
             else
                 showCat = 0
             end
         else
-            if showCat > 51 then
+            if showCat > 52 then
                 showCat = showCat - 1
             elseif filterGames == 1 then
                 showCat = collection_syscount
             else
-                showCat = 50
+                showCat = 51
             end
         end
 
@@ -15584,7 +15720,7 @@ function skip_empty_collection_categories(def_direction)
         collection_table = xCatLookup(showCat)
     end
 
-    if showCat >= 51 and showCat <= collection_syscount and (collection_table == nil or next(collection_table) == nil) then
+    if showCat >= 52 and showCat <= collection_syscount and (collection_table == nil or next(collection_table) == nil) then
         if showAll == 0 then
             showCat = 1
         else
@@ -15642,7 +15778,7 @@ function poll_cartridge_state()
             local target_idx = nil
 
             if current_category_supports_cartridge_jump() then
-                if showCat == 48 then
+                if showCat == 49 then
                     refresh_fav_count_table()
                 end
 
@@ -15833,7 +15969,7 @@ while true do
 
                     search_results_table = {}
                     -- If already on search category, move away
-                    if showCat == 50 then
+                    if showCat == 51 then
                         random_game_selected = false -- Workaround, as random games and search use the same table
                         showCat = 0
                     end
@@ -15857,7 +15993,7 @@ while true do
                     end
                     table.sort(search_results_table, function(a, b) return (a.apptitle:lower() < b.apptitle:lower()) end)
 
-                    showCat = 50
+                    showCat = 51
                     p = 1
                     master_index = p
                     showMenu = 0
@@ -16082,14 +16218,14 @@ while true do
 
                     -- If show system apps if off and currently viewing system apps when renaming, must have used quick menu.
                     -- Turn on system apps temporarily so can see the result of the rename.
-                    if showSysApps == 0 and showCat == 46 then
+                    if showSysApps == 0 and showCat == 48 then
                         -- Turn on temporarily
                         showSysApps = 1
 
                         -- Import and jump to menu
                         FreeIcons()
                         count_cache_and_reload()
-                        showCat = 46
+                        showCat = 48
 
                         -- Turn off again, the table will be removed when the user changes category (see category controls, square)
                         showSysApps = 0
@@ -16224,6 +16360,9 @@ while true do
 
                         table.sort(collection_files, function(a, b) return (a.filename:lower() < b.filename:lower()) end)
                         update_collections_count()
+                        if startCategory >= 52 then
+                            startCategory = start_category_from_name("Collection") -- Its position may have changed
+                        end
                         import_collections()
 
                         keyboard_collection_name_new = false
@@ -16243,7 +16382,7 @@ while true do
                             showCollections = 1
                             set_collection_visible(new_collection_number, true)
                             save_visible_collection_settings()
-                            showCat = 50 + new_collection_number -- Collection showCat values start at 51
+                            showCat = 51 + new_collection_number -- Collection showCat values start at 52
                             p = 1
                             master_index = p
                             GetNameAndAppTypeSelected()
@@ -16281,7 +16420,7 @@ while true do
                             showCollections = 1
                             set_collection_visible(new_collection_number, true)
                             save_visible_collection_settings()
-                            showCat = 50 + new_collection_number -- Collection showCat values start at 51
+                            showCat = 51 + new_collection_number -- Collection showCat values start at 52
                             p = 1
                             master_index = p
                             GetNameAndAppTypeSelected()
@@ -16350,11 +16489,10 @@ while true do
                     HiddenCollections[keyboard_collection_rename_table_name] = nil
                     save_hidden_collections()
 
-                    if string.match(startCategory_collection, keyboard_collection_rename_table_name) then
-                        startCategory_collection_renamed = new_collection_table_name
+                    -- Keep the start category if this collection was selected
+                    if startCategory >= 52 and collection_files[startCategory - 51] and collection_files[startCategory - 51].table_name == keyboard_collection_rename_table_name then
+                        collection_files[startCategory - 51].table_name = new_collection_table_name
                         SaveSettings()
-                    else
-                        startCategory_collection_renamed = {}
                     end
                     
                     keyboard_collection_rename = false
@@ -16529,21 +16667,22 @@ while true do
         elseif showCat == 39 then Font.print(fnt22, 32, 34, lang_lines.Atari_Lynx, white)
         elseif showCat == 40 then Font.print(fnt22, 32, 34, lang_lines.ColecoVision, white)
         elseif showCat == 41 then Font.print(fnt22, 32, 34, lang_lines.Vectrex, white)
-        elseif showCat == 42 then Font.print(fnt22, 32, 34, lang_lines.FBA_2012, white)
-        elseif showCat == 43 then Font.print(fnt22, 32, 34, lang_lines.MAME_2003Plus, white)
-        elseif showCat == 44 then Font.print(fnt22, 32, 34, lang_lines.MAME_2000, white)
-        elseif showCat == 45 then Font.print(fnt22, 32, 34, lang_lines.Neo_Geo, white)
-        elseif showCat == 46 then Font.print(fnt22, 32, 34, lang_lines.Neo_Geo_Pocket_Color, white)
-        elseif showCat == 47 then Font.print(fnt22, 32, 34, lang_lines.System_Apps, white)  
-        elseif showCat == 48 then Font.print(fnt22, 32, 34, lang_lines.Favorites, white)
-        elseif showCat == 49 then Font.print(fnt22, 32, 34, lang_lines.Recently_Played, white)
-        elseif showCat == 50 then
+        elseif showCat == 42 then Font.print(fnt22, 32, 34, lang_lines.ReBOX, white)
+        elseif showCat == 43 then Font.print(fnt22, 32, 34, lang_lines.FBA_2012, white)
+        elseif showCat == 44 then Font.print(fnt22, 32, 34, lang_lines.MAME_2003Plus, white)
+        elseif showCat == 45 then Font.print(fnt22, 32, 34, lang_lines.MAME_2000, white)
+        elseif showCat == 46 then Font.print(fnt22, 32, 34, lang_lines.Neo_Geo, white)
+        elseif showCat == 47 then Font.print(fnt22, 32, 34, lang_lines.Neo_Geo_Pocket_Color, white)
+        elseif showCat == 48 then Font.print(fnt22, 32, 34, lang_lines.System_Apps, white)  
+        elseif showCat == 49 then Font.print(fnt22, 32, 34, lang_lines.Favorites, white)
+        elseif showCat == 50 then Font.print(fnt22, 32, 34, lang_lines.Recently_Played, white)
+        elseif showCat == 51 then
             if random_game_selected == false then
                 Font.print(fnt22, 32, 34, lang_lines.Search_Results, white)
             else
                 Font.print(fnt22, 32, 34, lang_lines.Random_Game, white)
             end            
-        elseif showCat >= 51 and showCat <= collection_syscount then Collection_CatNum = showCat - 50 Font.print(fnt22, 32, 34, collection_files[Collection_CatNum].display_name, white)
+        elseif showCat >= 52 and showCat <= collection_syscount then Collection_CatNum = showCat - 51 Font.print(fnt22, 32, 34, collection_files[Collection_CatNum].display_name, white)
 
         else Font.print(fnt22, 32, 34, lang_lines.All, white)
         end
@@ -16584,7 +16723,7 @@ while true do
         -- Draw Covers
         base_x = 0
         
-        if showCat == 48 then
+        if showCat == 49 then
             refresh_fav_count_table()
             
             drawCategory (fav_count)
@@ -16954,6 +17093,7 @@ while true do
                 Render.useTexture(modCoverLYNXNoref, (def_table_name)[p].ricon) -- atari_lynx_table
                 Render.useTexture(modCoverATARINoref, (def_table_name)[p].ricon) -- colecovision_table
                 Render.useTexture(modCoverATARINoref, (def_table_name)[p].ricon) -- vectrex_table
+                Render.useTexture(modCoverMDNoref, (def_table_name)[p].ricon) -- rebox_table
                 Render.useTexture(modCoverMDNoref, (def_table_name)[p].ricon) -- fba_table
                 Render.useTexture(modCoverMDNoref, (def_table_name)[p].ricon) -- mame_2003_plus_table
                 Render.useTexture(modCoverMDNoref, (def_table_name)[p].ricon) -- mame_2000_table
@@ -17015,6 +17155,7 @@ while true do
                 Render.useTexture(modCoverLYNXNoref, (def_table_name)[p].icon) -- atari_lynx_table
                 Render.useTexture(modCoverATARINoref, (def_table_name)[p].icon) -- colecovision_table
                 Render.useTexture(modCoverATARINoref, (def_table_name)[p].icon) -- vectrex_table
+                Render.useTexture(modCoverMDNoref, (def_table_name)[p].icon) -- rebox_table
                 Render.useTexture(modCoverMDNoref, (def_table_name)[p].icon) -- fba_table
                 Render.useTexture(modCoverMDNoref, (def_table_name)[p].icon) -- mame_2003_plus_table
                 Render.useTexture(modCoverMDNoref, (def_table_name)[p].icon) -- mame_2000_table
@@ -17208,6 +17349,9 @@ while true do
         elseif apptype==47 then
             Render.drawModel(closestBoxNoref_getinfo(), prevX, -1.0, -5 + prevZ, 0, math.deg(prevRot+prvRotY), 0)
             tmpapptype = lang_lines.N3DS_Game
+        elseif apptype==48 then
+            Render.drawModel(closestBoxNoref_getinfo(), prevX, -1.0, -5 + prevZ, 0, math.deg(prevRot+prvRotY), 0)
+            tmpapptype = lang_lines.ReBOX_Game
         else
             Render.drawModel(modCoverHbrNoref, prevX, -1.0, -5 + prevZ, 0, math.deg(prevRot+prvRotY), 0)
             tmpapptype = lang_lines.Homebrew 
@@ -17267,7 +17411,7 @@ while true do
         elseif apptype == 2 or apptype == 3 or apptype == 40 then -- Version removed for psp and psx, scummvm
             Font.print(fnt22, 50, 240, tmpapptype .. "\n" .. lang_lines.App_ID_colon .. app_titleid .. "\n" .. lang_lines.Size_colon .. game_size, white)-- Draw info
 
-        elseif apptype == 34 or apptype == 35 or apptype == 36 or apptype == 37 or apptype == 41 or apptype == 46 then 
+        elseif apptype == 34 or apptype == 35 or apptype == 36 or apptype == 37 or apptype == 41 or apptype == 46 or apptype == 48 then 
             Font.print(fnt22, 50, 240, tmpapptype .. "\n" .. lang_lines.Size_colon .. game_size, white)-- Draw info
                 --                                           Size:
         elseif apptype == 42 then -- Sys app
@@ -17784,14 +17928,14 @@ while true do
 
                         -- If show system apps if off and currently viewing system apps when renaming, must have used quick menu.
                         -- Turn on system apps temporarily so can see the result of the rename.
-                        if showSysApps == 0 and showCat == 46 then
+                        if showSysApps == 0 and showCat == 48 then
                             -- Turn on temporarily
                             showSysApps = 1
 
                             -- Import and jump to menu
                             FreeIcons()
                             count_cache_and_reload()
-                            showCat = 46
+                            showCat = 48
 
                             -- Turn off again, the table will be removed when the user changes category (see category controls, square)
                             showSysApps = 0
@@ -17801,7 +17945,7 @@ while true do
                             count_cache_and_reload()
                         end
 
-                        if showCat == 48 then 
+                        if showCat == 49 then 
                             fav_count_dirty = true
                             refresh_fav_count_table()
                         end
@@ -17812,14 +17956,14 @@ while true do
 
                         -- If show system apps if off and currently viewing system apps when renaming, must have used quick menu.
                         -- Turn on system apps temporarily so can see the result of the rename.
-                        if showSysApps == 0 and showCat == 46 then
+                        if showSysApps == 0 and showCat == 48 then
                             -- Turn on temporarily
                             showSysApps = 1
 
                             -- Import and jump to menu
                             FreeIcons()
                             count_cache_and_reload()
-                            showCat = 46
+                            showCat = 48
 
                             -- Turn off again, the table will be removed when the user changes category (see category controls, square)
                             showSysApps = 0
@@ -17829,7 +17973,7 @@ while true do
                             count_cache_and_reload()
                         end
 
-                        if showCat == 48 then 
+                        if showCat == 49 then 
                             fav_count_dirty = true
                             refresh_fav_count_table()
                         end
@@ -18718,54 +18862,58 @@ while true do
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.PlayStation, white)
                 filebrowser_heading = lang_lines.PlayStation .. " (RetroArch)"
             elseif getRomDir == 29 then
+                Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.ReBOX .. "  >", white)
+                Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.ReBOX, white)
+                filebrowser_heading = lang_lines.ReBOX
+            elseif getRomDir == 30 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.Sega_32X .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.Sega_32X, white)
                 filebrowser_heading = lang_lines.Sega_32X
-            elseif getRomDir == 30 then
+            elseif getRomDir == 31 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.Sega_CD .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.Sega_CD, white)
                 filebrowser_heading = lang_lines.Sega_CD
-            elseif getRomDir == 31 then
+            elseif getRomDir == 32 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.Sega_Dreamcast .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.Sega_Dreamcast, white)
                 filebrowser_heading = lang_lines.Sega_Dreamcast
-            elseif getRomDir == 32 then
+            elseif getRomDir == 33 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.Sega_Game_Gear .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.Sega_Game_Gear, white)
                 filebrowser_heading = lang_lines.Sega_Game_Gear
-            elseif getRomDir == 33 then
+            elseif getRomDir == 34 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.Sega_Master_System .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.Sega_Master_System, white)
                 filebrowser_heading = lang_lines.Sega_Master_System
-            elseif getRomDir == 34 then
+            elseif getRomDir == 35 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.Sega_Mega_Drive .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.Sega_Mega_Drive, white)
                 filebrowser_heading = lang_lines.Sega_Mega_Drive
-            elseif getRomDir == 35 then
+            elseif getRomDir == 36 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.Super_Nintendo .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.Super_Nintendo, white)
                 filebrowser_heading = lang_lines.Super_Nintendo
-            elseif getRomDir == 36 then
+            elseif getRomDir == 37 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.TurboGrafx_16 .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.TurboGrafx_16, white)
                 filebrowser_heading = lang_lines.TurboGrafx_16
-            elseif getRomDir == 37 then
+            elseif getRomDir == 38 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.TurboGrafx_CD .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.TurboGrafx_CD, white)
                 filebrowser_heading = lang_lines.TurboGrafx_CD
-            elseif getRomDir == 38 then
+            elseif getRomDir == 39 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.Vectrex .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.Vectrex, white)
                 filebrowser_heading = lang_lines.Vectrex
-            elseif getRomDir == 39 then
+            elseif getRomDir == 40 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.WonderSwan_Color .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.WonderSwan_Color, white)
                 filebrowser_heading = lang_lines.WonderSwan_Color
-            elseif getRomDir == 40 then
+            elseif getRomDir == 41 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.WonderSwan .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.WonderSwan, white)
                 filebrowser_heading = lang_lines.WonderSwan
-            elseif getRomDir == 41 then
+            elseif getRomDir == 42 then
                 Font.print(fnt22, setting_x, setting_y1, "<  " .. lang_lines.ZX_Spectrum .. "  >", white)
                 Font.print(fnt20, setting_x, setting_y2 + setting_y_smallfont_offset, romUserDir.ZX_Spectrum, white)
                 filebrowser_heading = lang_lines.ZX_Spectrum
@@ -18812,12 +18960,12 @@ while true do
                     if getRomDir > 1 then
                         getRomDir = getRomDir - 1
                     else
-                        getRomDir = 41 -- Update number if add more systems
+                        getRomDir = 42 -- Update number if add more systems
                     end
                 end
             elseif (Controls.check(pad, SCE_CTRL_RIGHT)) and not (Controls.check(oldpad, SCE_CTRL_RIGHT)) then
                 if menuY==1 then -- #1 category rom directory selection
-                    if getRomDir < 41 then -- Update number if add more systems
+                    if getRomDir < 42 then -- Update number if add more systems
                         getRomDir = getRomDir + 1
                     else
                         getRomDir=1
@@ -19251,19 +19399,20 @@ while true do
                                     elseif getRomDir == 26 then romUserDir.PC_Engine = cur_dir_fm
                                     elseif getRomDir == 27 then romUserDir.Pico8 = cur_dir_fm
                                     elseif getRomDir == 28 then romUserDir.PlayStation = cur_dir_fm
-                                    elseif getRomDir == 29 then romUserDir.Sega_32X = cur_dir_fm
-                                    elseif getRomDir == 30 then romUserDir.Sega_CD = cur_dir_fm
-                                    elseif getRomDir == 31 then romUserDir.Sega_Dreamcast = cur_dir_fm
-                                    elseif getRomDir == 32 then romUserDir.Sega_Game_Gear = cur_dir_fm
-                                    elseif getRomDir == 33 then romUserDir.Sega_Master_System = cur_dir_fm
-                                    elseif getRomDir == 34 then romUserDir.Sega_Mega_Drive = cur_dir_fm
-                                    elseif getRomDir == 35 then romUserDir.Super_Nintendo = cur_dir_fm
-                                    elseif getRomDir == 36 then romUserDir.TurboGrafx_16 = cur_dir_fm
-                                    elseif getRomDir == 37 then romUserDir.TurboGrafx_CD = cur_dir_fm
-                                    elseif getRomDir == 38 then romUserDir.Vectrex = cur_dir_fm
-                                    elseif getRomDir == 39 then romUserDir.WonderSwan_Color = cur_dir_fm
-                                    elseif getRomDir == 40 then romUserDir.WonderSwan = cur_dir_fm
-                                    elseif getRomDir == 41 then romUserDir.ZX_Spectrum = cur_dir_fm
+                                    elseif getRomDir == 29 then romUserDir.ReBOX = cur_dir_fm
+                                    elseif getRomDir == 30 then romUserDir.Sega_32X = cur_dir_fm
+                                    elseif getRomDir == 31 then romUserDir.Sega_CD = cur_dir_fm
+                                    elseif getRomDir == 32 then romUserDir.Sega_Dreamcast = cur_dir_fm
+                                    elseif getRomDir == 33 then romUserDir.Sega_Game_Gear = cur_dir_fm
+                                    elseif getRomDir == 34 then romUserDir.Sega_Master_System = cur_dir_fm
+                                    elseif getRomDir == 35 then romUserDir.Sega_Mega_Drive = cur_dir_fm
+                                    elseif getRomDir == 36 then romUserDir.Super_Nintendo = cur_dir_fm
+                                    elseif getRomDir == 37 then romUserDir.TurboGrafx_16 = cur_dir_fm
+                                    elseif getRomDir == 38 then romUserDir.TurboGrafx_CD = cur_dir_fm
+                                    elseif getRomDir == 39 then romUserDir.Vectrex = cur_dir_fm
+                                    elseif getRomDir == 40 then romUserDir.WonderSwan_Color = cur_dir_fm
+                                    elseif getRomDir == 41 then romUserDir.WonderSwan = cur_dir_fm
+                                    elseif getRomDir == 42 then romUserDir.ZX_Spectrum = cur_dir_fm
                                     end
 
                                     print_table_rom_dirs(romUserDir)
@@ -20055,7 +20204,7 @@ while true do
 
             -- Add extra for remove from recent
             local recent_cat_flag = false
-            if showCat == 49 then
+            if showCat == 50 then
                 recent_cat_flag = true
                 menuItems = menuItems + 1
             else
@@ -20308,7 +20457,7 @@ while true do
                     function dynamic_menu_remove_from_recent()
                         -- remove recent
                         if #recently_played_table ~= nil then
-                            if showCat == 49 then
+                            if showCat == 50 then
                                 -- We are in the recent category, remove the game and save cache
                                 remove_recently_played_full_entry(app_titleid)
                                 table.remove(recently_played_table, p)
@@ -20347,7 +20496,7 @@ while true do
                         fav_count_dirty = true
 
                         -- If on favorite category, go to main screen, otherwise the next fav game is shown
-                    if showCat == 48 then
+                    if showCat == 49 then
                         check_for_out_of_bounds()
                         GetInfoSelected()
                         oldpad = pad -- Prevents it from launching next game accidentally. Credit BlackSheepBoy69
@@ -20428,7 +20577,7 @@ while true do
                     if showHidden == 0 then
 
                         -- Rebuild search results if we're in search category
-                        if showCat == 50 and ret_search and random_game_selected == false then
+                        if showCat == 51 and ret_search and random_game_selected == false then
                             -- Store current search results parameters
                             local current_search_text = ret_search
                             local current_search_lc = ret_search_lc
@@ -20455,13 +20604,13 @@ while true do
                     else
 
                         -- Rebuild favorites table if we're in favorites category
-                        if showCat == 48 then
+                        if showCat == 49 then
                             fav_count_dirty = true
                             refresh_fav_count_table()
                         end
 
-                        -- Handle both search results and random game in category 50
-                        if showCat == 50 then
+                        -- Handle both search results and random game in category 51
+                        if showCat == 51 then
                             if random_game_selected then
                                 -- Handle random game case
                                 search_results_table = {}
@@ -20494,7 +20643,7 @@ while true do
 
 
                         -- Handle hiding/unhiding for both search results and random game
-                        if showCat == 50 then
+                        if showCat == 51 then
                             if random_game_selected and #search_results_table > 0 then
                                 -- For random game, update its hidden status in the files_table
                                 local game = search_results_table[1]
@@ -21232,7 +21381,7 @@ while true do
                         showCollections = 1
                         set_collection_visible(collection_number, true)
                         save_visible_collection_settings()
-                        showCat = 50 + collection_number -- this number should correspond to the showcat number for the category the games were just added to
+                        showCat = 51 + collection_number -- this number should correspond to the showcat number for the category the games were just added to
                         p = 1
                         master_index = p
                         showMenu = 0
@@ -21679,8 +21828,7 @@ while true do
                             System.deleteFile(collections_dir .. collection_files[xcollection_number].filename)
 
 
-                            if string.match(startCategory_collection, collection_files[xcollection_number].table_name) then
-                                -- startCategory_collection_renamed = {} -- commented out, bug fix for removing coll when coll is set as startcat 
+                            if startCategory == 51 + xcollection_number then
                                 startCategory_collection = "not_set"
                                 startCategory = 1
                                 SaveSettings()
@@ -21894,7 +22042,7 @@ while true do
 
                     -- Proceed only if a game was found
                     if random_game_selected == true then
-                        showCat = 50
+                        showCat = 51
                         p = 1
                         master_index = p
                         showMenu = 0
@@ -21909,7 +22057,7 @@ while true do
                     -- Favourites found
                     if #fav_count > 0 then
                         -- Skip to favorites
-                        showCat = 48
+                        showCat = 49
                         p = 1
                         master_index = p
                         showMenu = 0
@@ -21922,7 +22070,7 @@ while true do
 
                     if #recently_played_table > 0 then
                         -- Skip to recent
-                        showCat = 49
+                        showCat = 50
                         p = 1
                         master_index = p
                         showMenu = 0
@@ -21942,7 +22090,7 @@ while true do
                         -- Import and jump to menu
                         FreeIcons()
                         count_cache_and_reload()
-                        showCat = 47
+                        showCat = 48
                         p = 1
                         master_index = p
                         showMenu = 0
@@ -21953,7 +22101,7 @@ while true do
 
                     else
                         -- Skip to system apps
-                        showCat = 47
+                        showCat = 48
                         p = 1
                         master_index = p
                         showMenu = 0
@@ -21964,7 +22112,7 @@ while true do
 
                     if filterGames == 1 then
                         if collection_count ~= 0 then   
-                            showCat = find_next_selectable_category(1, 51)
+                            showCat = find_next_selectable_category(1, 52)
                             p = 1
                             master_index = p
                             showMenu = 0
@@ -22101,7 +22249,7 @@ while true do
                 if category then
                     set_category_visible(category.showcat, not is_category_visible(category.showcat))
                     ensure_at_least_one_visible_category()
-                    if category.showcat == 2 or category.showcat == 47 then
+                    if category.showcat == 2 or category.showcat == 48 then
                         visible_categories_requires_reload = true
                     end
                     visible_categories_dirty = true
@@ -23291,14 +23439,15 @@ while true do
                     elseif showCat == 39 then rom_location = (atari_lynx_table[p].game_path) launch_retro_emulator(core.ATARI_LYNX)
                     elseif showCat == 40 then rom_location = (colecovision_table[p].game_path) launch_retro_emulator(core.COLECOVISION)
                     elseif showCat == 41 then rom_location = (vectrex_table[p].game_path) launch_retro_emulator(core.VECTREX)
-                    elseif showCat == 42 then rom_location = (fba_table[p].game_path) launch_retro_emulator(core.FBA)
-                    elseif showCat == 43 then rom_location = (mame_2003_plus_table[p].game_path) launch_retro_emulator(core.MAME_2003_PLUS)
-                    elseif showCat == 44 then rom_location = (mame_2000_table[p].game_path) launch_retro_emulator(core.MAME_2000)
-                    elseif showCat == 45 then rom_location = (neogeo_table[p].game_path) launch_retro_emulator(core.NEOGEO)
-                    elseif showCat == 46 then rom_location = (ngpc_table[p].game_path) launch_retro_emulator(core.NGPC)
-                    elseif showCat == 47 then rom_location = launch_vita_sysapp(xCatLookup(showCat)[p].name)
+                    elseif showCat == 42 then rom_location = (rebox_table[p].game_path) launch_ReBOX()
+                    elseif showCat == 43 then rom_location = (fba_table[p].game_path) launch_retro_emulator(core.FBA)
+                    elseif showCat == 44 then rom_location = (mame_2003_plus_table[p].game_path) launch_retro_emulator(core.MAME_2003_PLUS)
+                    elseif showCat == 45 then rom_location = (mame_2000_table[p].game_path) launch_retro_emulator(core.MAME_2000)
+                    elseif showCat == 46 then rom_location = (neogeo_table[p].game_path) launch_retro_emulator(core.NEOGEO)
+                    elseif showCat == 47 then rom_location = (ngpc_table[p].game_path) launch_retro_emulator(core.NGPC)
+                    elseif showCat == 48 then rom_location = launch_vita_sysapp(xCatLookup(showCat)[p].name)
 
-                    elseif showCat >= 48 or showCat == 0 then
+                    elseif showCat >= 49 or showCat == 0 then
                         if apptype == 1 or apptype == 2 or apptype == 3 or apptype == 4 then
                             if string.match (xCatLookup(showCat)[p].game_path, "pspemu") then
                                  -- Launch adrenaline
@@ -23363,6 +23512,7 @@ while true do
                         elseif apptype == 45 then rom_location = (xCatLookup(showCat)[p].game_path) launch_retro_emulator(core.DOS)
                         elseif apptype == 46 then rom_location = (xCatLookup(showCat)[p].game_path) launch_EasyRPG()
                         elseif apptype == 47 then rom_location = (xCatLookup(showCat)[p].game_path) launch_Azahar()
+                        elseif apptype == 48 then rom_location = (xCatLookup(showCat)[p].game_path) launch_ReBOX()
 
                         else
                             -- Homebrew
@@ -23963,7 +24113,7 @@ while true do
     -- End Controls
 
 
-    if showCat == 48 then
+    if showCat == 49 then
         refresh_fav_count_table()
         
         curTotal = #fav_count
