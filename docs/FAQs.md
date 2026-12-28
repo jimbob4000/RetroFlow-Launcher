@@ -223,7 +223,7 @@ To change boot settings for PSP games:
 
 **If you use Adrenaline 8.0.2 by Isage**
 
-RetroFlow 8.4.0 to 8.6.0 started the wrong driver for ISO and CSO games. From version 8.7.0, the driver you choose is the driver that is used.
+RetroFlow 8.4.0 to 8.6.0 started the wrong driver for ISO, CSO, ZSO and DAX games. From version 8.7.0, the driver you choose is the driver that is used.
 
 If a game worked before and doesn't now, change its driver in 'Adrenaline options':
 
