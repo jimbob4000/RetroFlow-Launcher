@@ -27,7 +27,7 @@ System.setCpuSpeed(cpu_speed)
 Sound.init()
 
 local working_dir = "ux0:/app"
-local appversion = "8.6.0"
+local appversion = "8.7.0"
 function System.currentDirectory(dir)
     if dir == nil then
         return working_dir
@@ -4980,9 +4980,23 @@ end
     adrenaline_signature_isagecompat = {
         ["adrbubblebooter.suprx"]   = "02c3104e",
         ["adrenaline_kernel.skprx"] = "373bd9d6",
-        ["adrenaline_user.suprx"]   = "6c4b9257",
+        ["adrenaline_user.suprx"]   = "a046ad91",
         ["adrenaline_vsh.suprx"]    = "2a23114d",
         ["bootconv.suprx"]          = "84bf1418",
+    }
+
+    adrenaline_signature_isage_810 = {
+        ["adrenaline_kernel.skprx"] = "a075dc96",
+        ["adrenaline_user.suprx"]   = "440f05df",
+        ["adrenaline_vsh.suprx"]    = "0c0f9dd8",
+    }
+
+    adrenaline_signature_isagecompat_810 = {
+        ["adrbubblebooter.suprx"]   = "0fb44ed7",
+        ["adrenaline_kernel.skprx"] = "e4ed80a9",
+        ["adrenaline_user.suprx"]   = "594f61c5",
+        ["adrenaline_vsh.suprx"]    = "00e238ab",
+        ["bootconv.suprx"]          = "508a48ea",
     }
 
     -- Known per-family core values let Adrenaline bubble compatibility safely finish an interrupted update,
@@ -4995,8 +5009,16 @@ end
 
     adrenaline_known_isage_core = {
         ["adrenaline_kernel.skprx"] = { "3b998f83", "373bd9d6" },
-        ["adrenaline_user.suprx"]   = { "eddf100e", "cb75a035", "6c4b9257" },
+        -- 6c4b9257 starts the wrong ISO drivers, it is recognised here so it gets upgraded to a046ad91
+        ["adrenaline_user.suprx"]   = { "eddf100e", "cb75a035", "6c4b9257", "a046ad91" },
         ["adrenaline_vsh.suprx"]    = { "cae14c01", "2a23114d" },
+    }
+
+    -- Isage 8.0.2 and 8.1.0 modules cannot be mixed, so each has its own table.
+    adrenaline_known_isage_810_core = {
+        ["adrenaline_kernel.skprx"] = { "a075dc96", "e4ed80a9" },
+        ["adrenaline_user.suprx"]   = { "440f05df", "594f61c5" },
+        ["adrenaline_vsh.suprx"]    = { "0c0f9dd8", "00e238ab" },
     }
 
     function adrenaline_crc(path)
@@ -5058,14 +5080,20 @@ end
             return "theflow", "theflow-menu-label-fix-legacy"
         elseif adrenaline_matches_signature(installed, adrenaline_signature_isagecompat) then
             return "isage", "isage-isagecompat"
+        elseif adrenaline_matches_signature(installed, adrenaline_signature_isagecompat_810) then
+            return "isage-8.1.0", "isage-isagecompat-8.1.0"
         elseif adrenaline_matches_signature(installed, adrenaline_signature_theflow_v7) then
             return "theflow", "theflow-v7"
         elseif adrenaline_matches_signature(installed, adrenaline_signature_isage_802) then
             return "isage", "isage-v8.0.2"
+        elseif adrenaline_matches_signature(installed, adrenaline_signature_isage_810) then
+            return "isage-8.1.0", "isage-v8.1.0"
         elseif adrenaline_matches_known_core(installed, adrenaline_known_theflow_core) then
             return "theflow", "theflow-incomplete"
         elseif adrenaline_matches_known_core(installed, adrenaline_known_isage_core) then
             return "isage", "isage-incomplete"
+        elseif adrenaline_matches_known_core(installed, adrenaline_known_isage_810_core) then
+            return "isage-8.1.0", "isage-incomplete-8.1.0"
         end
 
         return nil, "unsupported"
@@ -5081,6 +5109,9 @@ end
         elseif adrenaline_family == "isage" then
             adrenaline_target_module_source = "app0:payloads/abm/modules/sce_module_abm_8.0.2/"
             adrenaline_target_signature = adrenaline_signature_isagecompat
+        elseif adrenaline_family == "isage-8.1.0" then
+            adrenaline_target_module_source = "app0:payloads/abm/modules/sce_module_abm_8.1.0/"
+            adrenaline_target_signature = adrenaline_signature_isagecompat_810
         end
     end
 
@@ -5132,6 +5163,50 @@ end
                     end
                 end
 
+    end
+
+    -- Installs the modules that are missing or out of date. Returns installed, failed.
+    -- New files are copied next to the old ones and checked first, so a missing or damaged
+    -- payload can't leave Adrenaline without its modules.
+    function Install_Adrenaline_Modules(modules)
+        local updates = {}
+        for i=1,#modules do
+            if adrenaline_crc(modules[i].file_adr) ~= modules[i].crc then
+                table.insert(updates, modules[i])
+            end
+        end
+        if #updates == 0 then return false, false end
+
+        local ready = true
+        for i=1,#updates do
+            local file_new = updates[i].file_adr .. ".new"
+            if System.doesFileExist(file_new) then System.deleteFile(file_new) end
+            if ready and adrenaline_crc(updates[i].file_payload) == updates[i].crc then
+                System.copyFile(updates[i].file_payload, file_new)
+                ready = adrenaline_crc(file_new) == updates[i].crc
+            else
+                ready = false
+            end
+        end
+
+        if not ready then
+            for i=1,#updates do
+                local file_new = updates[i].file_adr .. ".new"
+                if System.doesFileExist(file_new) then System.deleteFile(file_new) end
+            end
+            return false, true
+        end
+
+        local failed = false
+        for i=1,#updates do
+            if System.doesFileExist(updates[i].file_adr) then System.deleteFile(updates[i].file_adr) end
+            System.rename(updates[i].file_adr .. ".new", updates[i].file_adr)
+            if adrenaline_crc(updates[i].file_adr) ~= updates[i].crc then
+                System.copyFile(updates[i].file_payload, updates[i].file_adr)
+                if adrenaline_crc(updates[i].file_adr) ~= updates[i].crc then failed = true end
+            end
+        end
+        return true, failed
     end
 
     function Setup_Adrenaline()
@@ -5194,22 +5269,16 @@ end
                         System.copyFile("app0:payloads/abm/bubbles/menucolor.bin", ADRENALINE.."/menucolor.bin")
                     end
 
-                    for i=1,#MODULES do
-                        -- If file doesn't exist, copy payload file to destination
-                        if not System.doesFileExist(MODULES[i].file_adr) then
-                            oncopy = true
-                            System.copyFile(MODULES[i].file_payload, MODULES[i].file_adr)
-                        else
-                            -- Check CRC
-                            if Extended.crc32File(MODULES[i].file_adr) ~= MODULES[i].crc then
-                                -- CRC doesn't match, copy payload file to destination
-                                oncopy = true
-                                if System.doesFileExist(MODULES[i].file_adr) then
-                                    -- Delete file before copying
-                                    System.deleteFile(MODULES[i].file_adr)
-                                end
-                                System.copyFile(MODULES[i].file_payload, MODULES[i].file_adr)
-                            end
+                    local modules_installed, modules_failed = Install_Adrenaline_Modules(MODULES)
+                    if modules_installed then
+                        oncopy = true
+                    end
+                    if modules_failed then
+                        -- Don't ask for a restart, it would be asked again on every start
+                        oncopy = false
+                        status = System.getMessageState()
+                        if status ~= RUNNING then
+                            System.setMessage(lang_lines.Adrenaline_Unsupported, false, BUTTON_OK)
                         end
                     end
 
@@ -6079,7 +6148,7 @@ end
 -- Find game table key
 function find_game_table_pos_key(tbl, search)
     for key, data in pairs(tbl) do
-       if data.name == (search) then 
+       if data.name ~= nil and data.name == (search) then 
           return key
        end
     end
@@ -6324,7 +6393,15 @@ function import_launch_overrides()
             -- To aid downgrading RetroFlow: Old overrides will be preserved in the backup file 'launch_overrides_before_abm_driver_fix.lua'.
 
             local schema = db_launch_overrides._schema or {}
-            local migrate_adrenaline_drivers = schema.adrenaline_driver_labels == nil
+            local backup_launch_overrides = "ux0:/data/RetroFlow/launch_overrides_before_abm_driver_fix.lua"
+
+            -- RetroFlow 8.4.0 to 8.6.0 lost the marker when overrides were saved. The backup, or the
+            -- 3DS cache file (added in 8.5.0), shows those versions have already migrated the drivers.
+            local already_migrated = schema.adrenaline_driver_labels ~= nil
+                or System.doesFileExist(backup_launch_overrides)
+                or System.doesFileExist("ux0:/data/RetroFlow/CACHE/db_n3ds.lua")
+            local migrate_adrenaline_drivers = not already_migrated
+            local marker_missing = schema.adrenaline_driver_labels == nil
 
             for i = #db_launch_overrides, 1, -1 do
                 local v = db_launch_overrides[i]
@@ -6371,14 +6448,14 @@ function import_launch_overrides()
             end
 
             if migrate_adrenaline_drivers then
-                local backup_launch_overrides = "ux0:/data/RetroFlow/launch_overrides_before_abm_driver_fix.lua"
-                if not System.doesFileExist(backup_launch_overrides) then
-                    System.copyFile(db_Cache_launch_overrides, backup_launch_overrides)
-                end
+                System.copyFile(db_Cache_launch_overrides, backup_launch_overrides)
+            end
 
-                launch_overrides_table._schema = schema
-                launch_overrides_table._schema.adrenaline_driver_labels = "abm_fixed_v1"
+            for k, v in pairs(schema) do
+                launch_overrides_table._schema[k] = v
+            end
 
+            if marker_missing then
                 update_cached_table_launch_overrides()
             end
 
@@ -6387,7 +6464,8 @@ function import_launch_overrides()
     end
 end
 
-launch_overrides_table = {}
+-- The marker is always in the table, so every save keeps it
+launch_overrides_table = { _schema = { adrenaline_driver_labels = "abm_fixed_v1" } }
 import_launch_overrides()
 launch_check_app_installed = false -- Checks if emulator is installed (prompt to install if not installed)
 launch_check_game_available = false -- Checks if game is installed (prompt to rescan if not installed)

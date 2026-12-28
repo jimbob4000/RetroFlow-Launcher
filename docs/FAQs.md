@@ -226,6 +226,20 @@ RetroFlow version 8.3.0 and higher use the correct driver names. Your existing s
 * **INFERNO**: Actually **NP9660**
 * **MARCH33**: Actually **INFERNO**
 * **NP9660**: Actually **MARCH33**
+
+**Adrenaline 8.0.2 by Isage**
+
+RetroFlow 8.6.0 and older installed an Adrenaline file for 8.0.2 which started the wrong driver for ISO and CSO games. This is now fixed, and the driver you choose is the driver that is used.
+
+If a game worked before and doesn't now, choose the driver it was really using:
+
+* **Default** or **NP9660**: Was using **INFERNO**
+* **INFERNO**: Was using **MARCH33**
+* **MARCH33**: Was using **NP9660**
+
+**Saved drivers changing after a restart**
+
+RetroFlow 8.4.0 to 8.6.0 could also change your saved drivers after restarting the app. This is fixed, but RetroFlow can't tell which saved drivers were affected, so please check the 'Adrenaline options' for your games.
 <br><br><br>
 
 ### How do I uninstall Adrenaline Bubble Booter?

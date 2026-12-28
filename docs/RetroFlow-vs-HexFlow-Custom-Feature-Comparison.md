@@ -19,7 +19,7 @@ The comparison may be biased towards RetroFlow, if in doubt, try them both.
 | Create rom/artwork directories | ✅ | ❌ Requires RetroFlow  |
 | **🕹️ Emulator Support** |
 | Adrenaline 7 by TheOfficialFloW | ✅ | ✅ |
-| Adrenaline 8.0.2 by Isage | ✅ | ❌ |
+| Adrenaline 8.0.2 and 8.1.0 by Isage | ✅ | ❌ |
 | Azahar | ✅ | ❌ |
 | DaedalusX64  | ✅ | ✅ |
 | DSVita | ✅ | ✅ |
