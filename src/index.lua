@@ -1601,6 +1601,10 @@ end
     -- Init a index
     -- local gl = 1
 
+    list_scrollPosition = 0  -- Current scroll offset (in items)
+    list_maxVisibleItems = 8  -- Maximum items that can fit on the screen
+    list_scroll_showCat = nil -- Category the scroll offset belongs to
+
 -- End of Game list view setup
 
 temp_hb_collection = {}
@@ -15140,8 +15144,27 @@ function drawCategory_icons (def)
 end
 
 
+-- Game list view - Get the scroll offset that keeps the selected game on screen.
+-- Only scrolls when the selection moves past the first or last visible row.
+function get_list_scroll_position(def_scroll, def_selected, def_total, def_max_visible)
+    if def_selected <= def_scroll then
+        def_scroll = def_selected - 1
+    elseif def_selected > def_scroll + def_max_visible then
+        def_scroll = def_selected - def_max_visible
+    end
+
+    -- Keep the rows filled at the end of the list, eg after a game is removed
+    return math.max(0, math.min(def_scroll, def_total - def_max_visible))
+end
+
 function drawCategory (def)
     prewarm_covers_around_position(def)
+
+    -- Game list view - Start from the top when the category changes, in any view
+    if list_scroll_showCat ~= showCat then
+        list_scroll_showCat = showCat
+        list_scrollPosition = 0
+    end
 
     -- Draw flat covers - SMART LAZY PRE-COMPUTATION
     if showView == 5 then
@@ -15427,12 +15450,24 @@ function drawCategory (def)
     -- Game list view
     elseif showView == 6 then
 
-        local y = 106
+        -- Check for out of bounds in menu
+        if #(def) > 0 then
+            if p > #(def) then
+                p = 1
+            elseif p < 1 then
+                p = #(def)
+            end
+        end
+
+        list_scrollPosition = get_list_scroll_position(list_scrollPosition, p, #(def), list_maxVisibleItems)
+
+        local row_height = 49
+        local selected_y = math.max(p - list_scrollPosition - 1, 0) * row_height -- First row if the list is empty
 
         x_listview = 32
 
         Graphics.fillRect(0, 960, 93, 96, white)
-        Graphics.fillRect(0, 568, 96, 146, themeCol)-- selection
+        Graphics.fillRect(0, 568, 96 + selected_y, 146 + selected_y, themeCol)-- selection
     
         
         -- Write visible menu entries
@@ -15487,7 +15522,9 @@ function drawCategory (def)
 
             -- Draw list of games
             x = x_listview
-            if l >= p and y < 496 then
+            if l > list_scrollPosition and l <= list_scrollPosition + list_maxVisibleItems then
+                local y = 106 + (l - list_scrollPosition - 1) * row_height
+
                 if p == l then
                     color = white
                     x = x_listview
@@ -15505,14 +15542,6 @@ function drawCategory (def)
                     end
 
                 Font.print(fnt22, x_listview, y, apptitle_trimmed, color)
-                y = y + 49
-            end
-
-            -- Check for out of bounds in menu
-            if p > #(def) then
-                p = 1
-            elseif i < 1 then
-                p = #(def)
             end
 
         end
