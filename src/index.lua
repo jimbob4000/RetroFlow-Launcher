@@ -13851,8 +13851,8 @@ function DownloadArtwork(missing_artwork_table)
 
                     Font.print(fnt22, 10, 10, tostring(file.title), white)
 
-                    if setLanguage == 9 or setLanguage == 10 or setLanguage == 17 or setLanguage == 18 or setLanguage == 19 then
-                        -- Reverse order of numbering xxx/x : Japanese, Chinese (Traditional), Korean, Chinese (Simplified), Japanese (Ryukyuan)
+                    if setLanguage == 10 or setLanguage == 17 or setLanguage == 18 or setLanguage == 19 then
+                        -- Reverse order of numbering xxx/x : Chinese (Traditional), Korean, Chinese (Simplified), Japanese (Ryukyuan)
                         Font.print(fnt22, 10, 35, tostring(missing_artwork_total) .. lang_lines.of .. tostring(crcs_checked), white)
                     else
                         -- Normal x/xxx
@@ -15619,8 +15619,8 @@ function drawCategory (def)
         if showView >= 5 then
             -- Font.print(fnt20, fv_left_margin - fv_border, fv_cover_height + fv_cover_y + 60, p .. lang_lines.of .. #(def), white_opaque)
             if showView == 6 then
-                if setLanguage == 9 or setLanguage == 10 or setLanguage == 17 or setLanguage == 18 or setLanguage == 19 then
-                    -- Reverse order of numbering xxx/x : Japanese, Chinese (Traditional), Korean, Chinese (Simplified), Japanese (Ryukyuan)
+                if setLanguage == 10 or setLanguage == 17 or setLanguage == 18 or setLanguage == 19 then
+                    -- Reverse order of numbering xxx/x : Chinese (Traditional), Korean, Chinese (Simplified), Japanese (Ryukyuan)
                     Font.print(fnt20, 32, 508, #(def) .. lang_lines.of .. p, white)-- Draw total items
                 else
                     -- Normal x/xxx
@@ -15628,8 +15628,8 @@ function drawCategory (def)
                 end
             end
         else
-            if setLanguage == 9 or setLanguage == 10 or setLanguage == 17 or setLanguage == 18 or setLanguage == 19 then
-                -- Reverse order of numbering xxx/x : Japanese, Chinese (Traditional), Korean, Chinese (Simplified), Japanese (Ryukyuan)
+            if setLanguage == 10 or setLanguage == 17 or setLanguage == 18 or setLanguage == 19 then
+                -- Reverse order of numbering xxx/x : Chinese (Traditional), Korean, Chinese (Simplified), Japanese (Ryukyuan)
                 PrintCentered(fnt20, 480, 462, #(def) .. lang_lines.of .. p, white, 20)-- Draw total items
             else
                 -- Normal x/xxx
