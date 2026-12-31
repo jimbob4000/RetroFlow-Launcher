@@ -171,7 +171,7 @@ return {
 ["ZXS_Game"] = "ZX Spectrum Spiel",
 ["A7800_Game"] = "Atari 7800 Spiel",
 ["A5200_Game"] = "Atari 5200 Spiel",
-["A600_Game"] = "Atari 600 Spiel",
+["A600_Game"] = "Atari 2600 Spiel",
 ["LYNX_Game"] = "Atari Lynx Spiel",
 ["COLECO_Game"] = "ColecoVision Spiel",
 ["VECTREX_Game"] = "Vectrex Spiel",

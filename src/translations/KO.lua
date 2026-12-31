@@ -170,7 +170,7 @@ return {
 ["ZXS_Game"] = "ZX Spectrum 게임",
 ["A7800_Game"] = "Atari 7800 게임",
 ["A5200_Game"] = "Atari 5200 게임",
-["A600_Game"] = "Atari 600 게임",
+["A600_Game"] = "Atari 2600 게임",
 ["LYNX_Game"] = "Atari Lynx 게임",
 ["COLECO_Game"] = "ColecoVision 게임",
 ["VECTREX_Game"] = "Vectrex 게임",

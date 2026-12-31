@@ -170,7 +170,7 @@ return {
 ["ZXS_Game"] = "ZX Spectrum spill",
 ["A7800_Game"] = "Atari 7800 spill",
 ["A5200_Game"] = "Atari 5200 spill",
-["A600_Game"] = "Atari 600 spill",
+["A600_Game"] = "Atari 2600 spill",
 ["LYNX_Game"] = "Atari Lynx spill",
 ["COLECO_Game"] = "ColecoVision spill",
 ["VECTREX_Game"] = "Vectrex spill",

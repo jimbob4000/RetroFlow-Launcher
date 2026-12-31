@@ -27,7 +27,7 @@ System.setCpuSpeed(cpu_speed)
 Sound.init()
 
 local working_dir = "ux0:/app"
-local appversion = "8.8.0"
+local appversion = "8.8.1"
 function System.currentDirectory(dir)
     if dir == nil then
         return working_dir
@@ -1600,6 +1600,11 @@ end
 
     -- Init a index
     -- local gl = 1
+
+    list_scrollPosition = 0  -- Current scroll offset (in items)
+    list_maxVisibleItems = 8  -- Maximum items that can fit on the screen
+    list_scroll_showCat = nil -- Category the scroll offset belongs to
+    list_skip_origin = nil -- Game selected before Down was pressed, used by alphabet skip
 
 -- End of Game list view setup
 
@@ -4480,7 +4485,7 @@ local lang_default =
 ["ZXS_Game"] = "ZX Spectrum Game",
 ["A7800_Game"] = "Atari 7800 Game",
 ["A5200_Game"] = "Atari 5200 Game",
-["A600_Game"] = "Atari 600 Game",
+["A600_Game"] = "Atari 2600 Game",
 ["LYNX_Game"] = "Atari Lynx Game",
 ["COLECO_Game"] = "ColecoVision Game",
 ["VECTREX_Game"] = "Vectrex Game",
@@ -13847,8 +13852,8 @@ function DownloadArtwork(missing_artwork_table)
 
                     Font.print(fnt22, 10, 10, tostring(file.title), white)
 
-                    if setLanguage == 9 or setLanguage == 10 or setLanguage == 17 or setLanguage == 18 or setLanguage == 19 then
-                        -- Reverse order of numbering xxx/x : Japanese, Chinese (Traditional), Korean, Chinese (Simplified), Japanese (Ryukyuan)
+                    if setLanguage == 10 or setLanguage == 17 or setLanguage == 18 then
+                        -- Reverse order of numbering xxx/x : Chinese (Traditional), Korean, Chinese (Simplified)
                         Font.print(fnt22, 10, 35, tostring(missing_artwork_total) .. lang_lines.of .. tostring(crcs_checked), white)
                     else
                         -- Normal x/xxx
@@ -15140,8 +15145,38 @@ function drawCategory_icons (def)
 end
 
 
+-- Game list view - Get the scroll offset that keeps the selected game on screen.
+-- Only scrolls when the selection moves past the first or last visible row.
+function get_list_scroll_position(def_scroll, def_selected, def_total, def_max_visible)
+    if def_selected <= def_scroll then
+        def_scroll = def_selected - 1
+    elseif def_selected > def_scroll + def_max_visible then
+        def_scroll = def_selected - def_max_visible
+    end
+
+    -- Keep the rows filled at the end of the list, eg after a game is removed
+    return math.max(0, math.min(def_scroll, def_total - def_max_visible))
+end
+
+-- Alphabet skip (Down + L/R) - In list view Down also moves the selection, so start from the game
+-- selected before Down was pressed, and stop the held scroll until Down is released.
+function start_alphabet_skip()
+    if list_skip_origin ~= nil and list_skip_origin <= #xCatLookup(showCat) then
+        p = list_skip_origin
+    end
+    list_skip_origin = nil
+    dpadHeldDown = -math.huge
+end
+
 function drawCategory (def)
     prewarm_covers_around_position(def)
+
+    -- Game list view - Start from the top when the category changes, in any view
+    if list_scroll_showCat ~= showCat then
+        list_scroll_showCat = showCat
+        list_scrollPosition = 0
+        list_skip_origin = nil
+    end
 
     -- Draw flat covers - SMART LAZY PRE-COMPUTATION
     if showView == 5 then
@@ -15427,12 +15462,27 @@ function drawCategory (def)
     -- Game list view
     elseif showView == 6 then
 
-        local y = 106
+        -- Check for out of bounds in menu
+        if #(def) > 0 then
+            if p > #(def) then
+                p = 1
+            elseif p < 1 then
+                p = #(def)
+            end
+        end
+
+        list_scrollPosition = get_list_scroll_position(list_scrollPosition, p, #(def), list_maxVisibleItems)
+
+        -- Load the selected cover first, so it isn't waiting for its neighbours after a jump
+        queue_cover_image_load(def[p])
+
+        local row_height = 49
+        local selected_y = math.max(p - list_scrollPosition - 1, 0) * row_height -- First row if the list is empty
 
         x_listview = 32
 
         Graphics.fillRect(0, 960, 93, 96, white)
-        Graphics.fillRect(0, 568, 96, 146, themeCol)-- selection
+        Graphics.fillRect(0, 568, 96 + selected_y, 146 + selected_y, themeCol)-- selection
     
         
         -- Write visible menu entries
@@ -15487,7 +15537,9 @@ function drawCategory (def)
 
             -- Draw list of games
             x = x_listview
-            if l >= p and y < 496 then
+            if l > list_scrollPosition and l <= list_scrollPosition + list_maxVisibleItems then
+                local y = 106 + (l - list_scrollPosition - 1) * row_height
+
                 if p == l then
                     color = white
                     x = x_listview
@@ -15505,14 +15557,6 @@ function drawCategory (def)
                     end
 
                 Font.print(fnt22, x_listview, y, apptitle_trimmed, color)
-                y = y + 49
-            end
-
-            -- Check for out of bounds in menu
-            if p > #(def) then
-                p = 1
-            elseif i < 1 then
-                p = #(def)
             end
 
         end
@@ -15590,8 +15634,8 @@ function drawCategory (def)
         if showView >= 5 then
             -- Font.print(fnt20, fv_left_margin - fv_border, fv_cover_height + fv_cover_y + 60, p .. lang_lines.of .. #(def), white_opaque)
             if showView == 6 then
-                if setLanguage == 9 or setLanguage == 10 or setLanguage == 17 or setLanguage == 18 or setLanguage == 19 then
-                    -- Reverse order of numbering xxx/x : Japanese, Chinese (Traditional), Korean, Chinese (Simplified), Japanese (Ryukyuan)
+                if setLanguage == 10 or setLanguage == 17 or setLanguage == 18 then
+                    -- Reverse order of numbering xxx/x : Chinese (Traditional), Korean, Chinese (Simplified)
                     Font.print(fnt20, 32, 508, #(def) .. lang_lines.of .. p, white)-- Draw total items
                 else
                     -- Normal x/xxx
@@ -15599,8 +15643,8 @@ function drawCategory (def)
                 end
             end
         else
-            if setLanguage == 9 or setLanguage == 10 or setLanguage == 17 or setLanguage == 18 or setLanguage == 19 then
-                -- Reverse order of numbering xxx/x : Japanese, Chinese (Traditional), Korean, Chinese (Simplified), Japanese (Ryukyuan)
+            if setLanguage == 10 or setLanguage == 17 or setLanguage == 18 then
+                -- Reverse order of numbering xxx/x : Chinese (Traditional), Korean, Chinese (Simplified)
                 PrintCentered(fnt20, 480, 462, #(def) .. lang_lines.of .. p, white, 20)-- Draw total items
             else
                 -- Normal x/xxx
@@ -15858,6 +15902,7 @@ while true do
     end
     if not Controls.check(pad, SCE_CTRL_DOWN) and Controls.check(oldpad, SCE_CTRL_DOWN) then
         dpadHeldDown = 0
+        list_skip_origin = nil
     end
     
     mx, my = Controls.readLeftAnalog()
@@ -23740,8 +23785,9 @@ while true do
 
 
                     -- Alphabet skip - Backwards: While holding right
-                    if (Controls.check(pad, SCE_CTRL_DOWN)) then   
-                        
+                    if (Controls.check(pad, SCE_CTRL_DOWN)) and #xCatLookup(showCat) > 0 then
+                        start_alphabet_skip()
+
                         -- Original game - Get first character
                         start_letter_backwards = string.upper(string.sub(xCatLookup(showCat)[p].apptitle, 1, 1))
                         
@@ -23751,8 +23797,11 @@ while true do
                         -- end
 
                         -- Keep moving until the first letter no longer matches the first letter of the Original game
-                        while string.upper(string.sub(xCatLookup(showCat)[p].apptitle, 1, 1)) == start_letter_backwards do
-                            
+                        -- Stop after checking every game, in case they all start with the same letter
+                        local games_checked = 0
+                        while string.upper(string.sub(xCatLookup(showCat)[p].apptitle, 1, 1)) == start_letter_backwards and games_checked < #xCatLookup(showCat) do
+                            games_checked = games_checked + 1
+
                             -- If we're on the first game, move to the last
                             if p == 1 then
                                 p = #xCatLookup(showCat)
@@ -23806,7 +23855,8 @@ while true do
                 end
 
                     -- Alphabet skip - Forwards: While holding right
-                    if (Controls.check(pad, SCE_CTRL_DOWN)) then
+                    if (Controls.check(pad, SCE_CTRL_DOWN)) and #xCatLookup(showCat) > 0 then
+                        start_alphabet_skip()
 
                         -- Original game - Get first character
                         start_letter_forward = string.upper(string.sub(xCatLookup(showCat)[p].apptitle, 1, 1))
@@ -23814,7 +23864,7 @@ while true do
                         if string.match(start_letter_forward, "%d") then
                             
                             -- If first character is a number - Move to first letter
-                            while string.match(string.sub(xCatLookup(showCat)[p].apptitle, 1, 1), "%d") do
+                            while string.match(string.sub(xCatLookup(showCat)[p].apptitle, 1, 1), "%d") and p < #xCatLookup(showCat) do
                                 p = p + 1
                             end
 
@@ -23892,6 +23942,7 @@ while true do
                 if setSounds == 1 then
                     Sound.play(click, NO_LOOP)
                 end
+                list_skip_origin = p
                 p = p + 1
             else
             end
@@ -23907,6 +23958,7 @@ while true do
                         Sound.play(click, NO_LOOP)
                     end
                     p = p + 1
+                    list_skip_origin = nil
                 end
             end
         end

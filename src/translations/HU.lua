@@ -170,7 +170,7 @@ return {
 ["ZXS_Game"] = "ZX Spectrum Játék",
 ["A7800_Game"] = "Atari 7800 Játék",
 ["A5200_Game"] = "Atari 5200 Játék",
-["A600_Game"] = "Atari 600 Játék",
+["A600_Game"] = "Atari 2600 Játék",
 ["LYNX_Game"] = "Atari Lynx Játék",
 ["COLECO_Game"] = "ColecoVision Játék",
 ["VECTREX_Game"] = "Vectrex Játék",

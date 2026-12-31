@@ -170,7 +170,7 @@ return {
 ["ZXS_Game"] = "ZX Spectrum 遊戲",
 ["A7800_Game"] = "Atari 7800 遊戲",
 ["A5200_Game"] = "Atari 5200 遊戲",
-["A600_Game"] = "Atari 600 遊戲",
+["A600_Game"] = "Atari 2600 遊戲",
 ["LYNX_Game"] = "Atari Lynx 遊戲",
 ["COLECO_Game"] = "ColecoVision 遊戲",
 ["VECTREX_Game"] = "Vectrex 遊戲",

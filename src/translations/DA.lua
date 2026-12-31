@@ -170,7 +170,7 @@ return {
 ["ZXS_Game"] = "ZX Spectrum spil",
 ["A7800_Game"] = "Atari 7800 spil",
 ["A5200_Game"] = "Atari 5200 spil",
-["A600_Game"] = "Atari 600 spil",
+["A600_Game"] = "Atari 2600 spil",
 ["LYNX_Game"] = "Atari Lynx spil",
 ["COLECO_Game"] = "ColecoVision spil",
 ["VECTREX_Game"] = "Vectrex spil",
