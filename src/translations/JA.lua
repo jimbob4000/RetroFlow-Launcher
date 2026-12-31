@@ -14,14 +14,14 @@ return {
 ["Language_colon"] = "言語：",
 ["Homebrews_Category_colon"] = "Homebrewsカテゴリー：",
 ["System_Apps_colon"] = "システムアプリ：",
-["Recently_Played_colon"] = "最近プレイしました：",
+["Recently_Played_colon"] = "最近遊んだゲーム：",
 ["Startup_scan_colon"] = "スタートアップスキャン：",
 ["On"] = "オン",
 ["Off"] = "オフ",
 
 -- Appearance
 ["Custom_Background_colon"] = "バックグラウンドの画像：",
-["Reflection_Effect_colon"] = "反射結果：",
+["Reflection_Effect_colon"] = "反射エフェクト：",
 ["Smooth_Scrolling_colon"] = "スムーズなスクロール：",
 ["Theme_Color_colon"] = "テーマの色：",
 ["Red"] = "赤色",
@@ -35,7 +35,7 @@ return {
 ["Orange"] = "オレンジ",
 ["Blue"] = "青色",
 ["Views_2D_colon"] = "2D 表示：",
-["Change_Views_colon"] = "表示ーの変更：",
+["Change_Views_colon"] = "表示の切り替え：",
 
 -- Audio
 ["Audio"] = "オーディオ",
@@ -49,11 +49,11 @@ return {
 ["Startup_Category_colon"] = "起動時のカテゴリー：",
 ["Last_played_game"] = "最後に遊んだゲーム",
 ["Favorites"] = "お気に入り",
-["Recently_Played"] = "最近プレイしました",
+["Recently_Played"] = "最近遊んだゲーム",
 ["PS_Vita"] = "PS Vita",
 ["Homebrews"] = "Homebrews",
 ["PSP"] = "PSP",
-["PlayStation"] = "プレイステーション",
+["PlayStation"] = "PlayStation",
 ["Nintendo_64"] = "NINTENDO64",
 ["Super_Nintendo"] = "スーパーファミコン",
 ["Nintendo_Entertainment_System"] = "ファミリーコンピュータ",
@@ -116,7 +116,7 @@ return {
 ["found_exclamation"] = "見つかりました！",
 ["Cover_not_found"] = "カバーが見つかりません",
 ["Background_not_found"] = "背景が見つかりません",
-["of"] = "の",
+["of"] = " / ",
 
 ["Downloading_covers"] = "カバーのダウンロード",
 ["Downloading_backgrounds"] = "背景をダウンロードしています",
@@ -127,20 +127,20 @@ return {
 ["App_ID_colon"] = "アプリID：",
 ["Size_colon"] = "サイズ：",
 ["Version_colon"] = "バージョン：",
-["Download_Cover"] = "表紙をダウンロード",
+["Download_Cover"] = "カバーをダウンロード",
 ["Download_Background"] = "背景をダウンロード",
-["Override_Category_colon"] = "カテゴリを上書き：",
-["Press_X_to_apply_Category"] = "Xを押してカテゴリを適用",
-["Press_O_to_apply_Category"] = "Oを押してカテゴリを適用",
+["Override_Category_colon"] = "カテゴリーを上書き：",
+["Press_X_to_apply_Category"] = "Xを押してカテゴリーを適用",
+["Press_O_to_apply_Category"] = "Oを押してカテゴリーを適用",
 ["Default"] = "デフォルト",
 ["Favorite"] = "お気に入り",
 ["Rename"] = "名前を変更",
-["PS_Vita_Game"] = "PSVitaのゲーム",
+["PS_Vita_Game"] = "PS Vitaのゲーム",
 ["Homebrew"] = "Homebrew",
 ["PSP_Game"] = "PSPのゲーム",
-["PS1_Game"] = "プレイステーションのゲーム",
+["PS1_Game"] = "PlayStationのゲーム",
 ["N64_Game"] = "NINTENDO64のゲーム",
-["SNES_Game"] = "スーパファミコンのゲーム",
+["SNES_Game"] = "スーパーファミコンのゲーム",
 ["NES_Game"] = "ファミリーコンピュータのゲーム",
 ["N3DS_Game"] = "ニンテンドー3DSのゲーム",
 ["NDS_Game"] = "ニンテンドーDSのゲーム",
@@ -160,8 +160,8 @@ return {
 ["PC_Engine_CD_Game"] = "PCエンジンCDのゲーム",
 ["Neo_Geo_Pocket_Color_Game"] = "ネオジオポケットカラーのゲーム",
 ["Playstation_Mobile_Game"] = "Playstation Mobileのゲーム",
-["SCD_Game"] = "Sega CDのゲーム",
-["S32X_Game"] = "Sega 32Xのゲーム",
+["SCD_Game"] = "メガCDのゲーム",
+["S32X_Game"] = "スーパー32Xのゲーム",
 ["C64_Game"] = "コモドール64のゲーム",
 ["WSWANCOL_Game"] = "ワンダースワンカラーのゲーム",
 ["WSWAN_Game"] = "ワンダースワンのゲーム",
@@ -170,7 +170,7 @@ return {
 ["ZXS_Game"] = "ZX Spectrumのゲーム",
 ["A7800_Game"] = "Atari 7800のゲーム",
 ["A5200_Game"] = "Atari 5200のゲーム",
-["A600_Game"] = "Atari 600のゲーム",
+["A600_Game"] = "Atari 2600のゲーム",
 ["LYNX_Game"] = "Atari Lynxのゲーム",
 ["COLECO_Game"] = "コレコビジョンのゲーム",
 ["VECTREX_Game"] = "光速船のゲーム",
@@ -185,13 +185,13 @@ return {
 ["EasyRPG_Game"] = "EasyRPGのゲーム",
 
 -- Missing launcher message
-["Please_install_RetroFlow_Adrenaline_Launcher"] = "RetroFlowアドレナリンランチャーをインストールします。",
-["The_VPK_is_saved_here"] = "ファイルはここに保存されます",
+["Please_install_RetroFlow_Adrenaline_Launcher"] = "RetroFlow Adrenaline Launcherをインストールしてください。",
+["The_VPK_is_saved_here"] = "VPKは次の場所にあります",
 
 -- Search
 ["Search"] = "検索",
-["Search_Results"] = "の検索結果",
-["Search_No_Results"] = "選択を押して再度検索します",
+["Search_Results"] = "検索結果",
+["Search_No_Results"] = "SELECTボタンでもう一度検索",
 
 -- Random game
 ["Random_Game"] = "ランダムゲーム",
@@ -201,8 +201,8 @@ return {
 ["Sounds"] = "サウンド",
 ["Artwork"] = "画像",
 ["Scan_Settings"] = "スキャンの設定",
-["Adrenaline_roms"] = "アドレナリンのゲーム：",
-["All_Category"] = "全てのカテゴリ：",
+["Adrenaline_roms"] = "Adrenalineのゲーム：",
+["All_Category"] = "全てのカテゴリー：",
 ["Back_Chevron"] = "<  戻る",
 ["Theme"] = "テーマ",
 ["Game_backgounds_colon"] = "ゲームの背景：",
@@ -226,7 +226,7 @@ return {
 ["Help_and_Guides"] = "ヘルプ",
 
 ["guide_1_heading"] = "ゲームの追加方法",
-["guide_1_content"] = "ゲームディレクトリ: \nゲームを「ux0:/data/RetroFlow/ROMS/」 に配置するか、\n独自のファイルディレクトリを使用するには、\n「スキャン設定」 に移動してから 「ゲームディレクトリの編集」 に移動します。 \n\nゲームを追加したら、「再スキャン」を選択して RetroFlow に追加します。 \n\nファイル名: \n「no-intro」ファイル命名規則を使用してゲームに名前を付けることが重要です。 \n「Sonic (USA)」、そうでない場合、画像はダウンロードされません。",
+["guide_1_content"] = "ゲームディレクトリ: \nゲームを「ux0:/data/RetroFlow/ROMS/」 に配置するか、\n独自のファイルディレクトリを使用するには、\n「スキャンの設定」 に移動してから 「ゲームディレクトリの編集」 に移動します。 \n\nゲームを追加したら、「再スキャン」を選択して RetroFlow に追加します。 \n\nファイル名: \n「no-intro」ファイル命名規則を使用してゲームに名前を付けることが重要です。 \n例: 「Sonic (USA)」。そうでない場合、画像はダウンロードされません。",
 
 ["guide_2_heading"] = "Adrenalineの警告が表示されたのはなぜですか？",
 ["guide_2_content"] = "RetroFlowがインストールされている\nAdrenalineのモジュールセットを\n認識できませんでした。\n\nPSPおよびPS1のゲームは引き続き表示されますが、\n正しく起動しない可能性があります。\n\nゲームが起動しない場合は、\n新しいバージョンが利用可能になったら\nRetroFlowを更新してください。",
@@ -238,7 +238,7 @@ return {
 ["guide_4_content"] = "壁紙: \n次の場所に壁紙を保存して、好きなだけ壁紙を追加できます: \n「ux0:/data/RetroFlow/WALLPAPER/」。 \n画像は .jpg または .png 形式で、サイズは 960px x 544px である必要があります。 \n\n音楽: \n曲は 「ux0:/data/RetroFlow/MUSIC/」 に追加できます。 \n音楽は .ogg / .mp3 形式でなければなりません。",
 
 ["guide_5_heading"] = "コントロールショートカット",
-["guide_5_content"] = "上矢印キー: お気に入りのカテゴリにスキップ \n\n下矢印キー + 四角キー: 1 つのカテゴリに戻る \n\n下矢印キー + L/R トリガー: ゲームをアルファベット順にスキップ",
+["guide_5_content"] = "上矢印キー: お気に入りのカテゴリーにスキップ \n\n下矢印キー + 四角キー: 前のカテゴリーに戻る \n\n下矢印キー + L/R トリガー: ゲームを頭文字ごとにスキップ",
 
 ["guide_6_heading"] = "このアプリについて",
 ["guide_6_content"] = "jimbob4000 による RetroFlow は、HexFlow アプリの修正版です。 \n\nオリジナルの HexFlow アプリは VitaHex によるものです。 \npatreon.com/vitahex で VitaHex のプロジェクトをサポート \n\n詳細情報:\n詳細情報と完全なクレジットについては、\nhttps://github.com/jimbob4000/RetroFlow-Launcher にアクセスしてください。",
@@ -277,7 +277,7 @@ return {
 ["Show_hidden_games_colon"] = "非表示のゲームを表示：",
 ["Hide_game"] = "ゲームを隠す",
 ["Unhide_game"] = "ゲームを表示",
-["Remove_from_recently_played"] = "最近プレイしたものから削除",
+["Remove_from_recently_played"] = "最近遊んだゲームから削除",
 ["Configure_game_in_DSVita"] = "DSVitaでゲームを設定する",
 
 -- Collections
@@ -324,7 +324,7 @@ return {
 ["Insert_cartridge_try_again"] = "ゲームカードを挿入して、もう一度お試しください。",
 
 -- Cartridges
-["Scan_Vita_cartridges_colon"] = "Vitaゲームカードをスキャン中：",
+["Scan_Vita_cartridges_colon"] = "Vitaゲームカードをスキャン：",
 
 -- Emulator core strings
 ["Show_game_core_menu_colon"] = "ゲームコアメニューを表示：",
